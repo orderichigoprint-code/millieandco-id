@@ -3,38 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Millie & Co. - Handmade Felt Shadowbox</title>
+<title>Millie & Co. - Dear Dolly Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
-body{font-family:Arial,sans-serif;background:#FFF8F0;margin:0;padding:20px;text-align:center}
-h1{color:#8B5A2B}
-.card{background:white;border-radius:15px;padding:20px;margin:15px auto;max-width:400px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
-.price{font-size:24px;font-weight:bold;color:#B7791F}
-.free{color:green;font-weight:bold}
-.btn{background:#25D366;color:white;padding:12px 20px;border-radius:25px;text-decoration:none;display:inline-block;margin-top:10px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Quicksand',sans-serif;background:#FFF9EE;color:#7A5C3D}
+.top{background:#F5EAD8;text-align:center;padding:10px;font-size:11px;letter-spacing:2px;font-weight:700;color:#8B6F4E;border-bottom:1px dashed #D9B98A}
+.hero{background:#DCEBF5;text-align:center;padding:30px 20px 30px;position:relative;overflow:hidden}
+/* efek quilted kotak-kotak */
+.hero:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background-image:linear-gradient(45deg,rgba(255,255,255,0.4) 25%,transparent 25%),linear-gradient(-45deg,rgba(255,255,255,0.4) 25%,transparent 25%);background-size:36px 36px;opacity:0.6}
+.hero>*{position:relative}
+.hero small{font-size:11px;letter-spacing:3px;color:#8B6F4E;font-weight:700}
+.hero h1{font-family:'Playfair Display',serif;font-size:44px;color:#7A5C3D;line-height:1;margin:8px 0 2px}
+.hero h1 i{font-size:22px;color:#A88A62}
+.hero p{font-size:13px;line-height:1.6;color:#8B6F4E}
+.badge{display:inline-block;background:#FFF9EE;border:1px solid #D9B98A;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:700;margin-top:14px;color:#7A5C3D}
+.flower-row{text-align:center;font-size:18px;letter-spacing:6px;margin:12px 0 0}
+.container{padding:18px;max-width:450px;margin:0 auto}
+.section-title{text-align:center;font-family:'Playfair Display',serif;font-size:26px;color:#7A5C3D;margin:22px 0 4px}
+.section-title i{font-size:18px;color:#D9B98A}
+.subtitle{text-align:center;font-size:12px;color:#A88A62;letter-spacing:1px;margin-bottom:14px}
+.card{background:#FFFFFF;border:1.5px solid #E8D9C0;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 18px rgba(139,111,78,0.08)}
+.card.best{border:2px solid #D9B98A;background:#FFFEF9;position:relative}
+.best-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#8B6F4E;color:#FFF9EE;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;white-space:nowrap;letter-spacing:1px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px dashed #E8D9C0}
+.row:last-child{border-bottom:none}
+.name{font-weight:700;font-size:15px;color:#7A5C3D}
+.name small{display:block;font-weight:500;color:#A88A62;font-size:12px;margin-top:2px}
+.price{font-weight:700;font-size:18px;color:#7A5C3D;text-align:right}
+.price small{display:block;font-size:11px;color:#7BA05B;font-weight:700}
+.ship{font-size:11px;color:#A88A62;font-weight:500}
+.info{background:#F5EAD8;border:1px dashed #D9B98A;border-radius:18px;padding:16px;text-align:center;font-size:13px;line-height:1.7;color:#7A5C3D}
+.btn{display:block;background:#8B6F4E;color:#FFF9EE;text-align:center;padding:16px;border-radius:30px;text-decoration:none;font-weight:700;font-size:16px;margin:20px 0 10px;box-shadow:0 8px 18px rgba(139,111,78,0.25)}
+.btn2{display:block;background:#FFF9EE;color:#7A5C3D;text-align:center;padding:14px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid #D9B98A}
+.footer{text-align:center;font-size:11px;color:#A88A62;padding:20px;line-height:1.7}
+.bunny{font-size:28px}
 </style>
 </head>
 <body>
-<h1>Millie & Co. ✨</h1>
-<p>Handmade Felt Shadowbox Calligraphy<br>Allah • Ka'bah • Muhammad</p>
 
-<div class="card">
-<h2>Single Frame</h2>
-<p>Mini 15x15cm - <span class="price">USD 35</span><br>+ Shipping</p>
-<p>Small 20x20cm - <span class="price">USD 55</span><br>+ Shipping</p>
-<p>Medium 20x30cm - <span class="price">USD 105</span><br><span class="free">FREE SHIPPING ✨</span></p>
-<p>Large 30x40cm - <span class="price">USD 151</span><br><span class="free">FREE SHIPPING ✨</span></p>
+<div class="top">✦ LITTLE TALE OF LITTLE THINGS ✦</div>
+
+<div class="hero">
+<small>DEAR DOLLY'S</small>
+<h1>Millie <i>&</i> Co.</h1>
+<p><i>Le Petit Pochette</i><br>Handmade Felt Shadowbox Calligraphy<br>Allah • Ka'bah • Muhammad</p>
+<div class="badge">🐰 Elegant Rabbit • Handmade With Love • 7-14 Days</div>
+<div class="flower-row">🌼 🌸 🌼</div>
 </div>
 
+<div class="container">
+
+<div class="section-title">Single Frame <i>🎀</i></div>
+<p class="subtitle">— FOR YOUR PRAYER ROOM & LIVING ROOM —</p>
+
 <div class="card">
-<h2>Set of 3pcs - BEST SELLER FOR EID ✨</h2>
-<p>Set Mini - <span class="price">USD 95</span><br>+ Shipping</p>
-<p>Set Small - <span class="price">USD 149</span><br>+ Shipping</p>
-<p>Set Medium - <span class="price">USD 245</span><br><span class="free">FREE SHIPPING ✨</span></p>
-<p>Set Large - <span class="price">USD 354</span><br><span class="free">FREE SHIPPING ✨</span></p>
-<p>Also available in RM / AED - DM for pricelist</p>
+<div class="row"><div class="name">Mini <small>15 x 15 cm</small></div><div class="price">USD 35 <span class="ship">+ Shipping</span></div></div>
+<div class="row"><div class="name">Small <small>20 x 20 cm</small></div><div class="price">USD 55 <span class="ship">+ Shipping</span></div></div>
+<div class="row"><div class="name">Medium <small>20 x 30 cm</small></div><div class="price">USD 105 <small>✨ FREE SHIPPING</small></div></div>
+<div class="row"><div class="name">Large <small>30 x 40 cm</small></div><div class="price">USD 151 <small>✨ FREE SHIPPING</small></div></div>
 </div>
 
-<a class="btn" href="https://wa.me/6281234567890?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20EID">Order via WhatsApp 💌</a>
-<p style="font-size:12px;margin-top:20px">Handmade 7-14 days • Ships Worldwide • Luxury Gift Box Included</p>
+<div class="section-title">Set of 3pcs <i>👑</i></div>
+<p class="subtitle">— BEST SELLER FOR EID —</p>
+
+<div class="card best">
+<div class="best-tag">✦ BEST SELLER FOR EID ✦</div>
+<div class="row"><div class="name">Set Mini <small>15 x 15 cm x 3</small></div><div class="price">USD 95 <span class="ship">+ Shipping</span></div></div>
+<div class="row"><div class="name">Set Small <small>20 x 20 cm x 3</small></div><div class="price">USD 149 <span class="ship">+ Shipping</span></div></div>
+<div class="row"><div class="name">Set Medium <small>20 x 30 cm x 3</small></div><div class="price">USD 245 <small>✨ FREE SHIPPING</small></div></div>
+<div class="row"><div class="name">Set Large <small>30 x 40 cm x 3</small></div><div class="price">USD 354 <small>✨ FREE SHIPPING</small></div></div>
+</div>
+
+<div class="info">
+<span class="bunny">🐰</span><br>
+<b>🎁 Luxury Gift Box Included</b><br>
+Also available in <b>RM / AED</b> - Just DM us!<br>
+Custom Name & Color Available 💌<br>
+<i>Quilted heart of thee, with thee's the most pretty girl</i>
+</div>
+
+<a class="btn" href="https://wa.me/6281234567890?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID%20🐰">Order via WhatsApp 💌</a>
+<a class="btn2" href="https://instagram.com/millieandco">Follow Our Instagram 📸</a>
+
+<div class="footer">
+Vintage & Sweet, A Storybook Treat 🌼<br>
+Millie & Co. • Ships to MY • ID • UAE • Worldwide<br>
+© 2026 Millie & Co. • Dear Dolly Collection
+</div>
+
+</div>
 </body>
 </html>
