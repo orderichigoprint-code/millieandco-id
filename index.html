@@ -3,44 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Millie & Co. - Dear Dolly Collection</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<title>Millie & Co. - Dear Dolly's Le Petit Pochette</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500;1,600&family=Quicksand:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Quicksand',sans-serif;background:#FFF9EE;color:#7A5C3D}
 body[dir="rtl"]{direction:rtl;text-align:right}
-.top{background:#F5EAD8;text-align:center;padding:10px;font-size:11px;letter-spacing:2px;font-weight:700;color:#8B6F4E;border-bottom:1px dashed #D9B98A}
-/* BANNER - LEBIH TINGGI DI LAPTOP */
-.banner{width:100%;height:280px;background:url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1600&q=80') center/cover;position:relative;display:flex;align-items:flex-end;justify-content:center}
-.banner:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.45))}
-.banner-text{position:relative;color:white;text-align:center;padding:20px;z-index:2}
-.banner-text h2{font-family:'Playfair Display',serif;font-size:28px}
-.banner-text p{font-size:13px;margin-top:4px}
-.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px;background:#DCEBF5;position:sticky;top:0;z-index:50}
-.controls button{border:1px solid #D9B98A;background:white;padding:8px 14px;border-radius:20px;font-weight:700;font-size:12px;cursor:pointer;color:#7A5C3D}
+/* BUNGA ATAS KAYAK DI FOTO */
+.floral-top{background:#FFF9EE;text-align:center;padding:8px 10px;font-size:14px;letter-spacing:8px;border-bottom:2px solid #F5EAD8}
+.top-bar{background:#F5EAD8;text-align:center;padding:8px;font-size:10px;letter-spacing:3px;font-weight:700;color:#8B6F4E}
+/* HERO - SCALLOP + QUILTED */
+.hero{background:#DCEBF5;text-align:center;padding:28px 18px 36px;position:relative;overflow:hidden}
+/* efek quilted diamond */
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(45deg,transparent 48%,rgba(255,255,255,0.7) 48%,rgba(255,255,255,0.7) 52%,transparent 52%),linear-gradient(-45deg,transparent 48%,rgba(255,255,255,0.7) 48%,rgba(255,255,255,0.7) 52%,transparent 52%);background-size:48px 48px;opacity:0.5}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:radial-gradient(circle at 11px -4px,transparent 22px,#FFF9EE 23px);background-size:22px 22px;background-repeat:repeat-x}
+.hero>*{position:relative;z-index:2}
+.hero small{font-size:10px;letter-spacing:4px;color:#8B6F4E;font-weight:700}
+.hero h1{font-family:'Great Vibes',cursive;font-size:52px;color:#7A5C3D;line-height:1;margin:4px 0 0;font-weight:400}
+.hero h1 span{font-size:20px;font-family:'Playfair Display',serif;font-style:italic}
+.hero .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:#8B6F4E;margin-top:2px}
+.hero p{font-size:12px;line-height:1.6;color:#8B6F4E;margin-top:10px}
+.badge{display:inline-block;background:#FFF9EE;border:1px solid #D9B98A;padding:8px 16px;border-radius:20px;font-size:11px;font-weight:700;margin-top:12px;color:#7A5C3D;box-shadow:0 3px 0 #E8D9C0}
+.rabbit-tag{position:absolute;top:14px;right:14px;background:#8B6F4E;color:#FFF9EE;font-size:10px;padding:5px 10px;z-index:3}
+/* BANNER FULL */
+.banner{width:100%;height:260px;background:url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1600&q=80') center/cover;position:relative;display:flex;align-items:flex-end;justify-content:center;border-top:3px solid #FFF9EE;border-bottom:3px solid #FFF9EE}
+.banner:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(122,92,61,0.55))}
+.banner-text{position:relative;color:white;text-align:center;padding:18px;z-index:2}
+.banner-text h2{font-family:'Great Vibes',cursive;font-size:34px;font-weight:400}
+.banner-text p{font-size:12px;margin-top:2px;letter-spacing:1px}
+/* CONTROLS - BAHASA + CURRENCY */
+.controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px;background:#FFF9EE;position:sticky;top:0;z-index:50;border-bottom:1px dashed #D9B98A}
+.controls button{border:1px solid #D9B98A;background:white;padding:7px 12px;border-radius:20px;font-weight:700;font-size:11px;cursor:pointer;color:#7A5C3D}
 .controls button.active{background:#8B6F4E;color:white}
-.hero{text-align:center;padding:28px 20px 10px;max-width:1100px;margin:0 auto}
-.hero h1{font-family:'Playfair Display',serif;font-size:42px;color:#7A5C3D}
-.hero p{font-size:14px;line-height:1.6;color:#8B6F4E;margin-top:8px}
-
-/* CONTAINER - INI KUNCINYA! DARI 480 JADI 1100 */
-.container{padding:18px;max-width:480px;margin:0 auto}
-.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
-.gallery img{width:100%;height:130px;object-fit:cover;border-radius:16px;border:2px solid #E8D9C0}
+.container{padding:16px;max-width:480px;margin:0 auto}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.gallery img{width:100%;height:130px;object-fit:cover;border-radius:14px;border:2px solid #E8D9C0;background:#DCEBF5}
 .gallery p{text-align:center;font-size:11px;margin-top:4px;font-weight:700}
-.section-title{text-align:center;font-family:'Playfair Display',serif;font-size:24px;color:#7A5C3D;margin:20px 0 4px}
-.subtitle{text-align:center;font-size:12px;color:#A88A62;margin-bottom:12px}
-.card{background:white;border:1.5px solid #E8D9C0;border-radius:18px;padding:18px;margin-bottom:16px}
+.section-title{text-align:center;font-family:'Great Vibes',cursive;font-size:36px;color:#7A5C3D;margin:18px 0 0;font-weight:400}
+.subtitle{text-align:center;font-size:11px;color:#A88A62;letter-spacing:2px;margin-bottom:12px}
+.card{background:white;border:1.5px solid #E8D9C0;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 0 #F5EAD8}
 .card.best{border:2px solid #D9B98A;background:#FFFEF9;position:relative}
-.best-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#8B6F4E;color:#FFF9EE;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;white-space:nowrap}
+.best-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#8B6F4E;color:#FFF9EE;font-size:10px;font-weight:700;padding:6px 12px;border-radius:20px;white-space:nowrap;letter-spacing:1px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #E8D9C0}
 .row:last-child{border-bottom:none}
 .name{font-weight:700;font-size:14px}
 .name small{display:block;font-weight:500;color:#A88A62;font-size:12px}
 .price{font-weight:700;font-size:17px;text-align:right}
 .price small{display:block;font-size:11px;color:#7BA05B}
-.info{background:#F5EAD8;border:1px dashed #D9B98A;border-radius:18px;padding:16px;text-align:center;font-size:13px;line-height:1.7}
-.btn{display:block;background:#8B6F4E;color:white;text-align:center;padding:16px;border-radius:30px;text-decoration:none;font-weight:700;font-size:16px;margin:18px 0 10px}
+.info{background:#F5EAD8;border:1px dashed #D9B98A;border-radius:16px;padding:16px;text-align:center;font-size:13px;line-height:1.7}
+.btn{display:block;background:#8B6F4E;color:#FFF9EE;text-align:center;padding:15px;border-radius:30px;text-decoration:none;font-weight:700;font-size:15px;margin:18px 0 10px;box-shadow:0 4px 0 #D9B98A}
 .btn2{display:block;background:white;color:#7A5C3D;text-align:center;padding:12px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;border:1.5px solid #D9B98A}
 .footer{text-align:center;font-size:11px;color:#A88A62;padding:20px;line-height:1.7}
 #adminBtn{position:fixed;bottom:15px;right:15px;background:#7A5C3D;color:white;border:none;padding:10px 14px;border-radius:50px;font-size:12px;cursor:pointer;z-index:99}
@@ -51,113 +62,76 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 .admin-box button{width:100%;padding:12px;margin-top:8px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
 .save{background:#8B6F4E;color:white}
 .close{background:#eee}
-
-/* ===== INI YANG BIKIN FULL DI LAPTOP! ===== */
+/* LAPTOP FULL */
 @media(min-width:768px){
 .banner{height:460px}
-.banner-text h2{font-size:48px}
-.banner-text p{font-size:16px}
-.hero h1{font-size:64px}
-.hero p{font-size:16px}
+.banner-text h2{font-size:56px}
+.hero h1{font-size:68px}
 .container{max-width:1100px;padding:24px}
 .gallery img{height:260px}
-.gallery p{font-size:14px}
-/* 2 kolom: Single di kiri, Set di kanan */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.section-title{font-size:32px}
-.card{padding:26px}
-.row{padding:16px 0}
-.name{font-size:16px}
-.price{font-size:20px}
-/* Info + tombol jadi 1 baris tengah */
+.section-title{font-size:44px}
 .bottom-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-top:10px}
-.btn,.btn2{margin:8px 0}
 }
 </style>
 </head>
 <body>
-<div class="top">✦ LITTLE TALE OF LITTLE THINGS ✦</div>
+<div class="floral-top">🌸 🌼 🌷 🌼 🌸 🌼 🌷 🌼 🌸</div>
+<div class="top-bar">✦ LITTLE TALE OF LITTLE THINGS ✦</div>
+<div class="hero">
+<div class="rabbit-tag">elegant rabbit</div>
+<small>LITTLE TALE OF LITTLE THINGS</small>
+<h1>Dear Dolly's <span>Millie & Co.</span></h1>
+<div class="sub">Le Petit Pochette • quds queen of the elegance</div>
+<p id="heroDesc">Handmade Felt Shadowbox Calligraphy<br>Allah • Ka'bah • Muhammad</p>
+<div class="badge">🐰 Elegant Rabbit • Handmade With Love • 7-14 Days</div>
+</div>
 <div class="banner" id="banner"><div class="banner-text"><h2 id="bannerTitle">Eid Gift That Touches The Heart</h2><p id="bannerSub">Allah • Ka'bah • Muhammad • Handmade Felt</p></div></div>
 <div class="controls">
 <button onclick="setLang('en')" id="btn-en" class="active">🇺🇸 EN</button>
 <button onclick="setLang('ms')" id="btn-ms">🇲🇾 Melayu</button>
 <button onclick="setLang('ar')" id="btn-ar">🇦🇪 عربي</button>
-<span style="width:10px"></span>
+<span style="width:8px"></span>
 <button onclick="setCur('USD')" id="cur-USD" class="active">USD $</button>
 <button onclick="setCur('MYR')" id="cur-MYR">MYR RM</button>
 <button onclick="setCur('AED')" id="cur-AED">AED د.إ</button>
 </div>
-<div class="hero"><h1>Millie <i>&</i> Co.</h1><p id="heroDesc">Handmade Felt Shadowbox Calligraphy<br>Dear Dolly Collection - Le Petit Pochette</p></div>
 <div class="container">
-<div class="section-title" id="galleryTitle">Our Samples 🌼</div>
+<div class="section-title" id="galleryTitle">Our Samples</div>
+<p class="subtitle">🌼 THE SKY SINGING FOR HER BEAUTY 🌼</p>
 <div class="gallery">
 <div><img id="img1" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80"><p>Allah</p></div>
 <div><img id="img2" src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80"><p>Ka'bah</p></div>
 <div><img id="img3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80"><p>Muhammad</p></div>
 </div>
-<p style="text-align:center;font-size:11px;color:#A88A62" id="galleryNote">* Ganti foto di Admin Panel dengan foto produk asli kamu ya!</p>
-
-<!-- WRAPPER 2 KOLOM BUAT LAPTOP -->
 <div class="two-col">
-<div>
-<div class="section-title" id="singleTitle">Single Frame 🎀</div>
-<p class="subtitle" id="singleSub">— FOR YOUR PRAYER ROOM —</p>
-<div class="card" id="singleCard"></div>
+<div><div class="section-title" id="singleTitle">Single Frame</div><p class="subtitle">— FOR YOUR PRAYER ROOM —</p><div class="card" id="singleCard"></div></div>
+<div><div class="section-title" id="setTitle">Set of 3pcs</div><p class="subtitle">— BEST SELLER FOR EID —</p><div class="card best"><div class="best-tag" id="bestTag">✦ BEST SELLER FOR EID ✦</div><div id="setCard"></div></div></div>
 </div>
-<div>
-<div class="section-title" id="setTitle">Set of 3pcs 👑</div>
-<p class="subtitle" id="setSub">— BEST SELLER FOR EID —</p>
-<div class="card best"><div class="best-tag" id="bestTag">✦ BEST SELLER FOR EID ✦</div><div id="setCard"></div></div>
-</div>
-</div>
-
 <div class="bottom-grid">
-<div class="info">🐰<br><b id="info1">🎁 Luxury Gift Box Included</b><br><span id="info2">Custom Name & Color Available</span><br><i>Quilted heart of thee, with thee's the most pretty girl</i></div>
-<div>
-<a class="btn" id="waBtn" href="https://wa.me/6281234567890?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID">Order via WhatsApp 💌</a>
-<a class="btn2" href="https://instagram.com/millieandco">Follow Our Instagram 📸</a>
-</div>
+<div class="info">🐰<br><b id="info1">🎁 Luxury Gift Box Included</b><br><span id="info2">Custom Name & Color Available</span><br><i>Quilted heart of thee, with thee's the most pretty girl</i><br><span style="font-size:11px">Vintage & Sweet, A Storybook Treat 🌼</span></div>
+<div><a class="btn" id="waBtn" href="https://wa.me/6281234567890?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID">Order via WhatsApp 💌</a><a class="btn2" href="https://instagram.com/millieandco">Follow Our Instagram 📸</a></div>
 </div>
 <div class="footer">Millie & Co. • Ships to MY • ID • UAE • Worldwide<br>© 2026 Millie & Co. • Dear Dolly Collection</div>
 </div>
 <button id="adminBtn" onclick="openAdmin()">⚙️ Admin</button>
 <div id="adminPanel"><div class="admin-box">
-<h3>Admin Panel - Millie & Co. 🔐</h3>
-<p style="font-size:12px">Password: <b>millie123</b></p>
+<h3>Admin Panel - Millie & Co. 🔐</h3><p style="font-size:12px">Password: <b>millie123</b></p>
 <label>Banner Image URL</label><input id="a-banner" placeholder="Paste link foto banner">
 <label>Foto 1 - Allah</label><input id="a-img1" placeholder="Link foto Allah">
 <label>Foto 2 - Ka'bah</label><input id="a-img2" placeholder="Link foto Ka'bah">
 <label>Foto 3 - Muhammad</label><input id="a-img3" placeholder="Link foto Muhammad">
-<label>Harga USD - Mini / Small / Medium / Large</label>
-<input id="a-p1" type="number" placeholder="35"><input id="a-p2" type="number" placeholder="55"><input id="a-p3" type="number" placeholder="105"><input id="a-p4" type="number" placeholder="151">
-<label>Harga USD - Set Mini / Small / Medium / Large</label>
-<input id="a-s1" type="number" placeholder="95"><input id="a-s2" type="number" placeholder="149"><input id="a-s3" type="number" placeholder="245"><input id="a-s4" type="number" placeholder="354">
+<label>Harga USD - Mini / Small / Medium / Large</label><input id="a-p1" type="number" placeholder="35"><input id="a-p2" type="number" placeholder="55"><input id="a-p3" type="number" placeholder="105"><input id="a-p4" type="number" placeholder="151">
+<label>Harga USD - Set Mini / Small / Medium / Large</label><input id="a-s1" type="number" placeholder="95"><input id="a-s2" type="number" placeholder="149"><input id="a-s3" type="number" placeholder="245"><input id="a-s4" type="number" placeholder="354">
 <label>Nomor WhatsApp (62...)</label><input id="a-wa" placeholder="6281234567890">
-<button class="save" onclick="saveAdmin()">💾 Save Changes</button>
-<button class="close" onclick="document.getElementById('adminPanel').style.display='none'">Close</button>
+<button class="save" onclick="saveAdmin()">💾 Save Changes</button><button class="close" onclick="document.getElementById('adminPanel').style.display='none'">Close</button>
 </div></div>
 <script>
 let data = JSON.parse(localStorage.getItem('millieData')) || {prices:[35,55,105,151],sets:[95,149,245,354],banner:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1600&q=80',img1:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80',img2:'https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80',img3:'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80',wa:'6281234567890'};
-let curLang='en', curCur='USD';
-let rates={USD:1, MYR:4.22, AED:3.67};
-let trans={en:{bannerTitle:'Eid Gift That Touches The Heart',bannerSub:'Allah • Ka\'bah • Muhammad • Handmade Felt',heroDesc:'Handmade Felt Shadowbox Calligraphy<br>Dear Dolly Collection - Le Petit Pochette',galleryTitle:'Our Samples 🌼',singleTitle:'Single Frame 🎀',singleSub:'— FOR YOUR PRAYER ROOM —',setTitle:'Set of 3pcs 👑',setSub:'— BEST SELLER FOR EID —',bestTag:'✦ BEST SELLER FOR EID ✦',info1:'🎁 Luxury Gift Box Included',info2:'Custom Name & Color Available'},ms:{bannerTitle:'Hadiah Eid Yang Menyentuh Hati',bannerSub:'Allah • Ka\'bah • Muhammad • Felt Buatan Tangan',heroDesc:'Kaligrafi Shadowbox Felt Buatan Tangan<br>Koleksi Dear Dolly - Le Petit Pochette',galleryTitle:'Contoh Kami 🌼',singleTitle:'Frame Tunggal 🎀',singleSub:'— UNTUK RUANG SOLAT ANDA —',setTitle:'Set 3pcs 👑',setSub:'— PALING LARIS UNTUK EID —',bestTag:'✦ PALING LARIS UNTUK EID ✦',info1:'🎁 Kotak Hadiah Mewah Percuma',info2:'Custom Nama & Warna Tersedia'},ar:{bannerTitle:'هدية العيد التي تلمس القلب',bannerSub:'الله • الكعبة • محمد • فن يدوي',heroDesc:'فن الخط اليدوي المصنوع من الفلت<br>مجموعة دير دولي - لو بوتيت بوشيت',galleryTitle:'عيناتنا 🌼',singleTitle:'إطار فردي 🎀',singleSub:'— لغرفة الصلاة الخاصة بك —',setTitle:'طقم 3 قطع 👑',setSub:'— الأكثر مبيعاً للعيد —',bestTag:'✦ الأكثر مبيعاً للعيد ✦',info1:'🎁 علبة هدايا فاخرة مجانية',info2:'تخصيص الاسم واللون متاح'}};
+let curLang='en', curCur='USD'; let rates={USD:1, MYR:4.22, AED:3.67};
+let trans={en:{bannerTitle:'Eid Gift That Touches The Heart',bannerSub:'Allah • Ka\'bah • Muhammad • Handmade Felt',heroDesc:'Handmade Felt Shadowbox Calligraphy<br>Allah • Ka\'bah • Muhammad',galleryTitle:'Our Samples',singleTitle:'Single Frame',singleSub:'— FOR YOUR PRAYER ROOM —',setTitle:'Set of 3pcs',setSub:'— BEST SELLER FOR EID —',bestTag:'✦ BEST SELLER FOR EID ✦',info1:'🎁 Luxury Gift Box Included',info2:'Custom Name & Color Available'},ms:{bannerTitle:'Hadiah Eid Yang Menyentuh Hati',bannerSub:'Allah • Ka\'bah • Muhammad • Felt Buatan Tangan',heroDesc:'Kaligrafi Shadowbox Felt Buatan Tangan<br>Allah • Ka\'bah • Muhammad',galleryTitle:'Contoh Kami',singleTitle:'Frame Tunggal',singleSub:'— UNTUK RUANG SOLAT ANDA —',setTitle:'Set 3pcs',setSub:'— PALING LARIS UNTUK EID —',bestTag:'✦ PALING LARIS UNTUK EID ✦',info1:'🎁 Kotak Hadiah Mewah Percuma',info2:'Custom Nama & Warna Tersedia'},ar:{bannerTitle:'هدية العيد التي تلمس القلب',bannerSub:'الله • الكعبة • محمد • فن يدوي',heroDesc:'فن الخط اليدوي المصنوع من الفلت<br>الله • الكعبة • محمد',galleryTitle:'عيناتنا',singleTitle:'إطار فردي',singleSub:'— لغرفة الصلاة الخاصة بك —',setTitle:'طقم 3 قطع',setSub:'— الأكثر مبيعاً للعيد —',bestTag:'✦ الأكثر مبيعاً للعيد ✦',info1:'🎁 علبة هدايا فاخرة مجانية',info2:'تخصيص الاسم واللون متاح'}};
 function fmt(usd){let v=Math.round(usd*rates[curCur]); if(curCur==='MYR') return 'RM '+v.toLocaleString(); if(curCur==='AED') return 'AED '+v.toLocaleString(); return 'USD '+v;}
-function render(){
-document.getElementById('banner').style.backgroundImage=`url('${data.banner}')`;
-document.getElementById('img1').src=data.img1;document.getElementById('img2').src=data.img2;document.getElementById('img3').src=data.img3;
-document.getElementById('waBtn').href=`https://wa.me/${data.wa}?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID`;
-let sizes=['15 x 15 cm','20 x 20 cm','20 x 30 cm','30 x 40 cm']; let names=['Mini','Small','Medium','Large']; let html='';
-data.prices.forEach((p,i)=>{let ship=i<2?'+ Shipping':'✨ FREE SHIPPING'; html+=`<div class="row"><div class="name">${names[i]}<small>${sizes[i]}</small></div><div class="price">${fmt(p)}<small>${ship}</small></div></div>`;});
-document.getElementById('singleCard').innerHTML=html;
-let html2=''; data.sets.forEach((p,i)=>{let ship=i<2?'+ Shipping':'✨ FREE SHIPPING'; html2+=`<div class="row"><div class="name">Set ${names[i]}<small>${sizes[i]} x 3</small></div><div class="price">${fmt(p)}<small>${ship}</small></div></div>`;});
-document.getElementById('setCard').innerHTML=html2;
-let t=trans[curLang]; for(let k in t){let el=document.getElementById(k); if(el) el.innerHTML=t[k];}
-document.body.dir = curLang==='ar' ? 'rtl' : 'ltr';
-}
-function setLang(l){curLang=l; document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('active')); document.getElementById('btn-'+l).classList.add('active'); render();}
-function setCur(c){curCur=c; ['USD','MYR','AED'].forEach(x=>document.getElementById('cur-'+x).classList.remove('active')); document.getElementById('cur-'+c).classList.add('active'); render();}
-function openAdmin(){let pw=prompt('Masukkan password admin:'); if(pw!=='millie123'){alert('Password salah!'); return;} document.getElementById('a-banner').value=data.banner;document.getElementById('a-img1').value=data.img1;document.getElementById('a-img2').value=data.img2;document.getElementById('a-img3').value=data.img3;document.getElementById('a-p1').value=data.prices[0];document.getElementById('a-p2').value=data.prices[1];document.getElementById('a-p3').value=data.prices[2];document.getElementById('a-p4').value=data.prices[3];document.getElementById('a-s1').value=data.sets[0];document.getElementById('a-s2').value=data.sets[1];document.getElementById('a-s3').value=data.sets[2];document.getElementById('a-s4').value=data.sets[3];document.getElementById('a-wa').value=data.wa;document.getElementById('adminPanel').style.display='block';}
-function saveAdmin(){data.banner=document.getElementById('a-banner').value||data.banner;data.img1=document.getElementById('a-img1').value||data.img1;data.img2=document.getElementById('a-img2').value||data.img2;data.img3=document.getElementById('a-img3').value||data.img3;data.prices=[+document.getElementById('a-p1').value,+document.getElementById('a-p2').value,+document.getElementById('a-p3').value,+document.getElementById('a-p4').value];data.sets=[+document.getElementById('a-s1').value,+document.getElementById('a-s2').value,+document.getElementById('a-s3').value,+document.getElementById('a-s4').value];data.wa=document.getElementById('a-wa').value||data.wa;localStorage.setItem('millieData',JSON.stringify(data));document.getElementById('adminPanel').style.display='none';render();alert('Berhasil disimpan! ✨');}
-render();
-</script>
-</body>
+function render(){document.getElementById('banner').style.backgroundImage=`url('${data.banner}')`;document.getElementById('img1').src=data.img1;document.getElementById('img2').src=data.img2;document.getElementById('img3').src=data.img3;document.getElementById('waBtn').href=`https://wa.me/${data.wa}?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID`;let sizes=['15 x 15 cm','20 x 20 cm','20 x 30 cm','30 x 40 cm'];let names=['Mini','Small','Medium','Large'];let html='';data.prices.forEach((p,i)=>{let ship=i<2?'+ Shipping':'✨ FREE SHIPPING';html+=`<div class="row"><div class="name">${names[i]}<small>${sizes[i]}</small></div><div class="price">${fmt(p)}<small>${ship}</small></div></div>`;});document.getElementById('singleCard').innerHTML=html;let html2='';data.sets.forEach((p,i)=>{let ship=i<2?'+ Shipping':'✨ FREE SHIPPING';html2+=`<div class="row"><div class="name">Set ${names[i]}<small>${sizes[i]} x 3</small></div><div class="price">${fmt(p)}<small>${ship}</small></div></div>`;});document.getElementById('setCard').innerHTML=html2;let t=trans[curLang];for(let k in t){let el=document.getElementById(k);if(el) el.innerHTML=t[k];}document.body.dir=curLang==='ar'?'rtl':'ltr';}
+function setLang(l){curLang=l;document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('active'));document.getElementById('btn-'+l).classList.add('active');render();}
+function setCur(c){curCur=c;['USD','MYR','AED'].forEach(x=>document.getElementById('cur-'+x).classList.remove('active'));document.getElementById('cur-'+c).classList.add('active');render();}
+function openAdmin(){let pw=prompt('Masukkan password admin:');if(pw!=='millie123'){alert('Password salah!');return;}document.getElementById('a-banner').value=data.banner;document.getElementById('a-img1').value=data.img1;document.getElementById('a-img2').value=data.img2;document.getElementById('a-img3').value=data.img3;document.getElementById('a-p1').value
