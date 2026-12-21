@@ -7,9 +7,13 @@ body{font-family:'Quicksand',sans-serif;background:#FFF9EE;color:#7A5C3D}
 .floral-top{background:#FFF9EE;text-align:center;padding:8px 10px;font-size:14px;letter-spacing:8px;border-bottom:2px solid #F5EAD8}
 .top-bar{background:#F5EAD8;text-align:center;padding:8px;font-size:10px;letter-spacing:3px;font-weight:700;color:#8B6F4E}
 /* HEADER BALIK KE KOTAK-KOTAK PUTIH DI ATAS BIRU! */
-.hero{background:#DCEBF5;text-align:center;padding:28px 18px 36px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(45deg,transparent 48%,rgba(255,255,255,0.7) 48%,rgba(255,255,255,0.7) 52%,transparent 52%),linear-gradient(-45deg,transparent 48%,rgba(255,255,255,0.7) 48%,rgba(255,255,255,0.7) 52%,transparent 52%);background-size:48px 48px;opacity:0.5}
-.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:radial-gradient(circle at 11px -4px,transparent 22px,#FFF9EE 23px);background-size:22px 22px;background-repeat:repeat-x}
+/* HEADER FRAME PITA + RENDA KELILING! */
+.hero{background:url('https://i.ibb.co.com/LXdjK8nt/header-bg2.png') center/cover;text-align:center;padding:42px 22px 46px;position:relative;overflow:hidden}
+.hero:before{display:none}
+.hero:after{display:none}
+.hero h1{color:#7A5C3D !important;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.hero-desc{color:#8B6F4E !important}
+.badge{background:rgba(255,249,238,.92) !important}
 .hero>*{position:relative;z-index:2}
 .hero h1{font-family:'Great Vibes',cursive;font-size:52px;color:#7A5C3D;line-height:1;margin:4px 0 0;font-weight:400;cursor:pointer}
 .hero-desc{font-size:12px;line-height:1.8;color:#8B6F4E;letter-spacing:2px;font-weight:700;display:block;width:max-content;max-width:95vw;margin:10px auto 0;white-space:nowrap}
