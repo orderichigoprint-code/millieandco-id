@@ -96,6 +96,21 @@ body[dir="rtl"]{direction:rtl;text-align:right}
   background-position:top center;
   transform:rotate(180deg);
 }
+  /* TANGGAL + VISIT + BUTTON + TESTIMONI */
+.date-bar{background:#FFF9EE;border:2px solid #D9B98A;border-radius:30px;padding:12px;text-align:center;font-weight:700;font-size:14px;margin:12px 16px 0;box-shadow:0 3px 0 #E8D9C0}
+.date-bar small{display:block;font-size:11px;color:#A88A62;font-weight:500;margin-top:2px}
+.nav-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 16px 0}
+.nav-btns a{background:#fff;border:1.5px solid #D9B98A;color:#7A5C3D;padding:11px 16px;border-radius:25px;text-decoration:none;font-size:13px;font-weight:700}
+.nav-btns a.main{background:#8B6F4E;color:#FFF9EE}
+.testi-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
+.testi-card{background:#fff;border:1.5px solid #E8D9C0;border-radius:16px;padding:14px;text-align:left}
+.testi-card img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.testi-card .stars{color:#F5B301;font-size:18px;letter-spacing:2px;margin:8px 0 4px}
+.testi-card b{font-size:14px}.testi-card p{font-size:13px;line-height:1.6;color:#8B6F4E}
+.testi-form{background:#F5EAD8;border:1px dashed #D9B98A;border-radius:16px;padding:14px;margin-top:14px;text-align:left}
+.testi-form input,.testi-form textarea,.testi-form select{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:13px}
+.testi-form button{width:100%;padding:12px;background:#8B6F4E;color:#fff;border:none;border-radius:12px;font-weight:700;cursor:pointer}
+@media(min-width:768px){.testi-grid{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
 <body>
@@ -106,6 +121,12 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 
 <div class="hero-desc">CUSTOM FELT SHADOWBOX DIORAMA & CALLIGRAPHY</div>
 <div class="badge-wrap"><span class="badge">Handmade With Love • 7-14 Days</span></div>
+</div>
+<div class="date-bar"><span id="todayDate">Sen, 21 Des 2026</span><small>👀 <span id="visitCount">0</span> visits today • Thank you for visiting! 💙</small></div>
+<div class="nav-btns">
+<a href="#pricelist" class="main">💰 Pricelist</a>
+<a href="#testimoni">⭐ Testimoni</a>
+<a href="https://wa.me/6281234567890">💌 Order</a>
 </div>
 <div class="lace"></div>
 <div class="banner" id="banner"><div class="banner-text"><h2 id="bannerTitle">Eid Gift That Touches The Heart</h2><p id="bannerSub">Allah • Ka'bah • Muhammad • Handmade Felt</p></div></div>
@@ -128,7 +149,7 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 <div><img id="img3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80"><p>Muhammad</p></div>
 </div>
 
-<div class="two-col">
+<div class="two-col" id="pricelist">
 <div>
 <div class="section-title" id="singleTitle">Single Frame</div>
 <p class="subtitle">— FOR YOUR PRAYER ROOM —</p>
@@ -162,6 +183,21 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 <a id="socEmail" href="mailto:millieandco.id@gmail.com">✉️ Email</a>
 </div>
 </div>
+</div>
+<div id="testimoni" class="section-title">Testimoni</div>
+<p class="subtitle">— WHAT THEY SAY ABOUT MILLIE & CO. —</p>
+<div class="testi-grid" id="testiGrid">
+<div class="testi-card"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800"><div class="stars">★★★★★</div><b>Aisyah • Malaysia 🇲🇾</b><p>MasyaAllah cantik banget! Kotaknya mewah, feltnya rapi! Buat hadiah Eid ke mama, mama nangis! 🥹💙</p></div>
+<div class="testi-card"><img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800"><div class="stars">★★★★★</div><b>Fatima • UAE 🇦🇪</b><p>Quality is amazing! The Ka'bah detail is so tiny & perfect. Shipping fast to Dubai!</p></div>
+<div class="testi-card"><img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800"><div class="stars">★★★★★</div><b>Sarah • Indonesia 🇮🇩</b><p>Udah order 2x! Selalu puas! Adminnya ramah banget, custom nama bisa!</p></div>
+</div>
+<div class="testi-form">
+<b>⭐ Kasih Testimoni Kamu!</b><br><small>Isi, nanti otomatis jadi kartu testimoni!</small>
+<input id="t-name" placeholder="Nama kamu + Negara (cth: Aisyah • Malaysia)">
+<input id="t-img" placeholder="Link foto produk kamu (dari imgbb)">
+<select id="t-star"><option value="★★★★★">★★★★★ (5 Bintang)</option><option value="★★★★☆">★★★★☆ (4 Bintang)</option><option value="★★★☆☆">★★★☆☆ (3 Bintang)</option></select>
+<textarea id="t-text" rows="2" placeholder="Ceritain pengalaman kamu..."></textarea>
+<button onclick="addTesti()">Kirim Testimoni 💌</button>
 </div>
 <div class="lace-flip"></div>
 <div class="footer"><span id="footerText">Millie & Co. • Ships to MY • ID • UAE • Worldwide<br>© 2026 Millie & Co. • Fellt Studio</span></div>
