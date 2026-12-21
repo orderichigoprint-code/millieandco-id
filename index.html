@@ -111,6 +111,13 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 .testi-form input,.testi-form textarea,.testi-form select{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:13px}
 .testi-form button{width:100%;padding:12px;background:#8B6F4E;color:#fff;border:none;border-radius:12px;font-weight:700;cursor:pointer}
 @media(min-width:768px){.testi-grid{grid-template-columns:1fr 1fr 1fr}}
+/* GANTI PAGE, BUKAN SCROLL! */
+.page{display:none}
+.page.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nav-btns{position:sticky;top:0;z-index:60;background:#FFF9EE;padding:10px;border-bottom:1px dashed #D9B98A}
+.nav-btns button{border:1.5px solid #D9B98A;background:#fff;color:#7A5C3D;padding:11px 16px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer}
+.nav-btns button.active{background:#8B6F4E;color:#fff}
 </style>
 </head>
 <body>
@@ -124,10 +131,12 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 </div>
 <div class="date-bar"><span id="todayDate">Sen, 21 Des 2026</span><small>👀 <span id="visitCount">0</span> visits today • Thank you for visiting! 💙</small></div>
 <div class="nav-btns">
-<a href="#pricelist" class="main">💰 Pricelist</a>
-<a href="#testimoni">⭐ Testimoni</a>
-<a href="https://wa.me/6281234567890">💌 Order</a>
+<button onclick="showPage('home')" id="btn-home" class="active">🏠 Home</button>
+<button onclick="showPage('pricelist')" id="btn-pricelist">💰 Pricelist</button>
+<button onclick="showPage('testimoni')" id="btn-testimoni">⭐ Testimoni</button>
+<button onclick="showPage('order')" id="btn-order">💌 Order</button>
 </div>
+<div id="page-home" class="page active">
 <div class="lace"></div>
 <div class="banner" id="banner"><div class="banner-text"><h2 id="bannerTitle">Eid Gift That Touches The Heart</h2><p id="bannerSub">Allah • Ka'bah • Muhammad • Handmade Felt</p></div></div>
 <div class="controls">
@@ -148,7 +157,8 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 <div><img id="img2" src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80"><p>Ka'bah</p></div>
 <div><img id="img3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80"><p>Muhammad</p></div>
 </div>
-
+</div> <!-- TUTUP PAGE HOME -->
+<div id="page-pricelist" class="page">
 <div class="two-col" id="pricelist">
 <div>
 <div class="section-title" id="singleTitle">Single Frame</div>
@@ -175,6 +185,10 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 <div class="bottom-grid">
 <div class="info">🐰<br><b id="info1">🎁 Luxury Gift Box Included</b><br><span id="info2">Custom Name & Color Available</span><br><i>Quilted heart of thee, with thee's the most pretty girl</i><br><span style="font-size:11px">Vintage & Sweet, A Storybook Treat 🌼</span></div>
 <div>
+</div> <!-- TUTUP PAGE TESTIMONI -->
+<div id="page-order" class="page">
+<div class="section-title">Order</div>
+<p class="subtitle">— LET'S MAKE YOURS —</p>
 <a class="btn" id="waBtn" href="https://wa.me/6281234567890?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID">Order via WhatsApp 💌</a>
 <div class="socials">
 <a id="socIg" href="https://instagram.com/millieandco.id" target="_blank">📸 Instagram</a>
@@ -184,6 +198,8 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 </div>
 </div>
 </div>
+</div> <!-- TUTUP PAGE PRICELIST -->
+<div id="page-testimoni" class="page">
 <div id="testimoni" class="section-title">Testimoni</div>
 <p class="subtitle">— WHAT THEY SAY ABOUT MILLIE & CO. —</p>
 <div class="testi-grid" id="testiGrid">
@@ -200,6 +216,7 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 <button onclick="addTesti()">Kirim Testimoni 💌</button>
 </div>
 <div class="lace-flip"></div>
+</div> <!-- TUTUP PAGE ORDER -->
 <div class="footer"><span id="footerText">Millie & Co. • Ships to MY • ID • UAE • Worldwide<br>© 2026 Millie & Co. • Fellt Studio</span></div>
 </div>
 <button id="adminBtn" onclick="openAdmin()">⚙️ Admin</button>
@@ -239,6 +256,15 @@ function // TANGGAL + VISIT OTOMATIS
 let days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];let months=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];let now=new Date();document.getElementById('todayDate').textContent=days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
 let todayKey='visit-'+now.toDateString();let v=parseInt(localStorage.getItem(todayKey)||'0')+1;localStorage.setItem(todayKey,v);document.getElementById('visitCount').textContent=v;
 function addTesti(){let n=document.getElementById('t-name').value||'Customer';let img=document.getElementById('t-img').value||'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800';let star=document.getElementById('t-star').value;let txt=document.getElementById('t-text').value||'Cantik banget!';let div=document.createElement('div');div.className='testi-card';div.innerHTML=`<img src="${img}"><div class="stars">${star}</div><b>${n}</b><p>${txt}</p>`;document.getElementById('testiGrid').prepend(div);alert('Makasih testimoninya! ✨');}
+function showPage(p){
+  ['home','pricelist','testimoni','order'].forEach(x=>{
+    document.getElementById('page-'+x).classList.remove('active');
+    document.getElementById('btn-'+x).classList.remove('active');
+  });
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('btn-'+p).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
   render(){
 document.getElementById('shopName').textContent=data.shopName;
 document.getElementById('banner').style.backgroundImage=`url('${data.banner}')`;
