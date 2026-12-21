@@ -257,13 +257,16 @@ let days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];let months=['Jan','Feb','Ma
 let todayKey='visit-'+now.toDateString();let v=parseInt(localStorage.getItem(todayKey)||'0')+1;localStorage.setItem(todayKey,v);document.getElementById('visitCount').textContent=v;
 function addTesti(){let n=document.getElementById('t-name').value||'Customer';let img=document.getElementById('t-img').value||'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800';let star=document.getElementById('t-star').value;let txt=document.getElementById('t-text').value||'Cantik banget!';let div=document.createElement('div');div.className='testi-card';div.innerHTML=`<img src="${img}"><div class="stars">${star}</div><b>${n}</b><p>${txt}</p>`;document.getElementById('testiGrid').prepend(div);alert('Makasih testimoninya! ✨');}
 function showPage(p){
-  ['home','pricelist','testimoni','order'].forEach(x=>{
-    document.getElementById('page-'+x).classList.remove('active');
-    document.getElementById('btn-'+x).classList.remove('active');
-  });
-  document.getElementById('page-'+p).classList.add('active');
-  document.getElementById('btn-'+p).classList.add('active');
+  // hapus active dari semua page & button, kalau ada yang hilang, skip aja jangan error!
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-btns button').forEach(el=>el.classList.remove('active'));
+  let page=document.getElementById('page-'+p);
+  let btn=document.getElementById('btn-'+p);
+  if(page) page.classList.add('active');
+  if(btn) btn.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
+  // kalau page-nya nggak ketemu, kasih tau!
+  if(!page){alert('Halaman '+p+' belum kebungkus! Cek </div> nya ya met!');}
 }
   render(){
 document.getElementById('shopName').textContent=data.shopName;
