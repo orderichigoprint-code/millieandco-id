@@ -36,52 +36,9 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 .subtitle{text-align:center;font-size:11px;color:#A88A62;letter-spacing:2px;margin-bottom:12px}
 .card{background:white;border:1.5px solid #E8D9C0;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 0 #F5EAD8}
 .card.best{border:2px solid #D9B98A;background:#FFFEF9;position:relative}
-  /* RENDA + PITA BUAT KOTAK PRICELIST */
-.card{
-  position:relative;
-  padding-top:32px !important;
-  border-top:none !important;
-  overflow:visible;
-}
-/* Renda atas - putih bergelombang kayak di foto */
-.card:before{
-  content:"";
-  position:absolute;
-  top:-16px; left:-2px; right:-2px;
-  height:28px;
-  background:
-    radial-gradient(circle at 14px 14px, #FFFFFF 13px, transparent 14px),
-    radial-gradient(circle at 14px 14px, #E8D9C0 15px, transparent 16px);
-  background-size:28px 28px;
-  background-repeat:repeat-x;
-  background-position:top center;
-}
-/* Lipatan renda bawahnya */
-.card:after{
-  content:"";
-  position:absolute;
-  top:10px; left:0; right:0;
-  height:14px;
-  background:repeating-linear-gradient(90deg, #FFFFFF 0 12px, #F5EAD8 12px 24px);
-  border-top:1.5px dashed #D9B98A;
-  border-bottom:1.5px solid #E8D9C0;
-  opacity:0.9;
-}
-/* Pita di tengah atas */
-.ribbon{
-  position:absolute;
-  top:-12px; left:50%;
-  transform:translateX(-50%);
-  background:#8B6F4E;
-  color:#FFF9EE;
-  font-size:10px; font-weight:700;
-  padding:6px 16px;
-  border-radius:20px;
-  letter-spacing:1px;
-  z-index:5;
-  box-shadow:0 3px 6px rgba(0,0,0,0.15);
-  white-space:nowrap;
-}
+.card{background:white;border:1.5px solid #E8D9C0;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 0 #F5EAD8}
+.card.best{border:2px solid #D9B98A;background:#FFFEF9;position:relative}
+.best-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#8B6F4E;color:#FFF9EE;font-size:10px;font-weight:700;padding:6px 12px;border-radius:20px;white-space:nowrap}
 .ribbon:before{content:"🎀 ";}
 .ribbon:after{content:" 🎀";}
 .card.best .ribbon{background:#D9B98A; color:#7A5C3D;}
@@ -97,7 +54,7 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 .socials{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .socials a{background:white;border:1.5px solid #D9B98A;color:#7A5C3D;padding:9px 14px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700}
 .footer{text-align:center;font-size:11px;color:#A88A62;padding:20px;line-height:1.7}
-#adminBtn{position:fixed;bottom:15px;right:15px;background:#7A5C3D;color:white;border:none;padding:10px 14px;border-radius:50px;font-size:12px;cursor:pointer;z-index:99}
+#adminBtn{display:none}
 #adminPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;padding:16px;overflow:auto}
 .admin-box{background:white;border-radius:20px;padding:20px;max-width:440px;margin:10px auto}
 .admin-box h3{font-size:18px}
@@ -108,6 +65,17 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 .save{background:#8B6F4E;color:white}
 .close{background:#eee}
 @media(min-width:768px){.banner{height:460px}.banner-text h2{font-size:56px}.hero h1{font-size:68px}.container{max-width:1100px;padding:24px}.gallery img{height:260px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.section-title{font-size:44px}.bottom-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-top:10px}}
+/* BALIKIN 2 KOLOM DI LAPTOP! */
+@media(min-width:768px){
+  .container{max-width:1100px !important;padding:24px !important}
+  .two-col{display:grid !important;grid-template-columns:1fr 1fr !important;gap:24px !important;align-items:start !important}
+  .banner{height:460px !important}
+  .banner-text h2{font-size:56px !important}
+  .hero h1{font-size:68px !important}
+  .gallery img{height:260px !important}
+  .section-title{font-size:44px !important}
+  .bottom-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-top:10px}
+}
 </style>
 </head>
 <body>
