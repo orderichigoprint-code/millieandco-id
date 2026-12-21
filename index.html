@@ -45,13 +45,16 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 .price small{display:block;font-size:11px;color:#7BA05B}
 .info{background:#F5EAD8;border:1px dashed #D9B98A;border-radius:16px;padding:16px;text-align:center;font-size:13px;line-height:1.7}
 .btn{display:block;background:#8B6F4E;color:#FFF9EE;text-align:center;padding:15px;border-radius:30px;text-decoration:none;font-weight:700;font-size:15px;margin:18px 0 10px;box-shadow:0 4px 0 #D9B98A}
-.btn2{display:block;background:white;color:#7A5C3D;text-align:center;padding:12px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;border:1.5px solid #D9B98A}
+.socials{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.socials a{background:white;border:1.5px solid #D9B98A;color:#7A5C3D;padding:9px 14px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:700}
 .footer{text-align:center;font-size:11px;color:#A88A62;padding:20px;line-height:1.7}
 #adminBtn{position:fixed;bottom:15px;right:15px;background:#7A5C3D;color:white;border:none;padding:10px 14px;border-radius:50px;font-size:12px;cursor:pointer;z-index:99}
-#adminPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;padding:20px;overflow:auto}
-.admin-box{background:white;border-radius:20px;padding:20px;max-width:420px;margin:20px auto}
-.admin-box input{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
-.admin-box label{font-size:12px;font-weight:700}
+#adminPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;padding:16px;overflow:auto}
+.admin-box{background:white;border-radius:20px;padding:20px;max-width:440px;margin:10px auto}
+.admin-box h3{font-size:18px}
+.admin-box h4{font-size:13px;margin:16px 0 6px;color:#8B6F4E;border-bottom:1px dashed #E8D9C0;padding-bottom:4px}
+.admin-box input,.admin-box textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:13px}
+.admin-box label{font-size:11px;font-weight:700;color:#8B6F4E}
 .admin-box button{width:100%;padding:12px;margin-top:8px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
 .save{background:#8B6F4E;color:white}
 .close{background:#eee}
@@ -63,8 +66,8 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 <div class="top-bar">✦ LITTLE TALE OF LITTLE THINGS ✦</div>
 <div class="hero">
 <small>LITTLE TALE OF LITTLE THINGS</small>
-<h1>Dear Dolly's Millie & Co.</h1>
-<div class="sub">Le Petit Pochette • quds queen of the elegance</div>
+<h1 id="shopName">Dear Dolly's Millie & Co.</h1>
+<div class="sub" id="shopTagline">Le Petit Pochette • quds queen of the elegance</div>
 <p id="heroDesc">Handmade Felt Shadowbox Calligraphy<br>Allah • Ka'bah • Muhammad</p>
 <div class="badge">🐰 Elegant Rabbit • Handmade With Love • 7-14 Days</div>
 </div>
@@ -86,68 +89,70 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 <div><img id="img2" src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80"><p>Ka'bah</p></div>
 <div><img id="img3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80"><p>Muhammad</p></div>
 </div>
-
 <div class="two-col">
-<div>
-<div class="section-title" id="singleTitle">Single Frame</div>
-<p class="subtitle">— FOR YOUR PRAYER ROOM —</p>
-<!-- INI UDAH DIISI LANGSUNG, NGGAK KOSONG LAGI! -->
+<div><div class="section-title" id="singleTitle">Single Frame</div><p class="subtitle">— FOR YOUR PRAYER ROOM —</p>
 <div class="card">
 <div class="row"><div class="name">Mini<small>15 x 15 cm</small></div><div class="price"><span class="p" data-usd="35">USD 35</span><small>+ Shipping</small></div></div>
 <div class="row"><div class="name">Small<small>20 x 20 cm</small></div><div class="price"><span class="p" data-usd="55">USD 55</span><small>+ Shipping</small></div></div>
 <div class="row"><div class="name">Medium<small>20 x 30 cm</small></div><div class="price"><span class="p" data-usd="105">USD 105</span><small>✨ FREE SHIPPING</small></div></div>
 <div class="row"><div class="name">Large<small>30 x 40 cm</small></div><div class="price"><span class="p" data-usd="151">USD 151</span><small>✨ FREE SHIPPING</small></div></div>
-</div>
-</div>
-
-<div>
-<div class="section-title" id="setTitle">Set of 3pcs</div>
-<p class="subtitle">— BEST SELLER FOR EID —</p>
-<!-- INI JUGA UDAH DIISI! -->
+</div></div>
+<div><div class="section-title" id="setTitle">Set of 3pcs</div><p class="subtitle">— BEST SELLER FOR EID —</p>
 <div class="card best"><div class="best-tag" id="bestTag">✦ BEST SELLER FOR EID ✦</div>
 <div class="row"><div class="name">Set Mini<small>15 x 15 cm x 3</small></div><div class="price"><span class="p" data-usd="95">USD 95</span><small>+ Shipping</small></div></div>
 <div class="row"><div class="name">Set Small<small>20 x 20 cm x 3</small></div><div class="price"><span class="p" data-usd="149">USD 149</span><small>+ Shipping</small></div></div>
 <div class="row"><div class="name">Set Medium<small>20 x 30 cm x 3</small></div><div class="price"><span class="p" data-usd="245">USD 245</span><small>✨ FREE SHIPPING</small></div></div>
 <div class="row"><div class="name">Set Large<small>30 x 40 cm x 3</small></div><div class="price"><span class="p" data-usd="354">USD 354</span><small>✨ FREE SHIPPING</small></div></div>
+</div></div>
 </div>
-</div>
-</div>
-
 <div class="bottom-grid">
 <div class="info">🐰<br><b id="info1">🎁 Luxury Gift Box Included</b><br><span id="info2">Custom Name & Color Available</span><br><i>Quilted heart of thee, with thee's the most pretty girl</i><br><span style="font-size:11px">Vintage & Sweet, A Storybook Treat 🌼</span></div>
-<div><a class="btn" id="waBtn" href="https://wa.me/6281234567890?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID">Order via WhatsApp 💌</a><a class="btn2" href="https://instagram.com/millieandco">Follow Our Instagram 📸</a></div>
+<div>
+<a class="btn" id="waBtn" href="https://wa.me/6281234567890?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID">Order via WhatsApp 💌</a>
+<div class="socials">
+<a id="socIg" href="https://instagram.com/millieandco" target="_blank">📸 Instagram</a>
+<a id="socTiktok" href="https://tiktok.com/@millieandco" target="_blank">🎵 TikTok</a>
+<a id="socFb" href="https://facebook.com/millieandco" target="_blank">📘 Facebook</a>
+<a id="socEmail" href="mailto:hello@millieandco.com">✉️ Email</a>
 </div>
-<div class="footer">Millie & Co. • Ships to MY • ID • UAE • Worldwide<br>© 2026 Millie & Co. • Dear Dolly Collection</div>
 </div>
+</div>
+<div class="footer"><span id="footerText">Millie & Co. • Ships to MY • ID • UAE • Worldwide<br>© 2026 Millie & Co. • Dear Dolly Collection</span><br><span id="footerContact" style="font-size:11px"></span></div>
+</div>
+
+<!-- ADMIN PANEL LENGKAP -->
 <button id="adminBtn" onclick="openAdmin()">⚙️ Admin</button>
 <div id="adminPanel"><div class="admin-box">
-<h3>Admin Panel - Millie & Co. 🔐</h3><p style="font-size:12px">Password: <b>millie123</b></p>
-<label>Banner Image URL</label><input id="a-banner" placeholder="Paste link foto banner">
+<h3>Admin Panel - Millie & Co. 🔐</h3>
+<p style="font-size:12px">Password: <b>millie123</b> • Ganti di coding kalau mau lebih aman!</p>
+
+<h4>🏪 1. Toko</h4>
+<label>Nama Toko</label><input id="a-shopName" placeholder="Dear Dolly's Millie & Co.">
+<label>Tagline</label><input id="a-tagline" placeholder="Le Petit Pochette...">
+<label>Judul Banner</label><input id="a-bannerTitle" placeholder="Eid Gift That Touches The Heart">
+<label>Sub Banner</label><input id="a-bannerSub" placeholder="Allah • Ka'bah • Muhammad...">
+<label>Link Banner (Foto Full Atas)</label><input id="a-banner" placeholder="Paste link foto banner">
+
+<h4>🖼️ 2. Foto Produk</h4>
 <label>Foto 1 - Allah</label><input id="a-img1" placeholder="Link foto Allah">
 <label>Foto 2 - Ka'bah</label><input id="a-img2" placeholder="Link foto Ka'bah">
 <label>Foto 3 - Muhammad</label><input id="a-img3" placeholder="Link foto Muhammad">
-<label>Nomor WhatsApp (62...)</label><input id="a-wa" placeholder="6281234567890">
-<button class="save" onclick="saveAdmin()">💾 Save Changes</button><button class="close" onclick="document.getElementById('adminPanel').style.display='none'">Close</button>
-<p style="font-size:11px;margin-top:10px;color:#888">* Untuk ubah harga, edit langsung di GitHub ya, biar nggak kosong lagi!</p>
+
+<h4>📱 3. Kontak & Sosmed - INI YANG KAMU CARI!</h4>
+<label>Nomor WhatsApp (pakai 62, tanpa + / spasi)</label><input id="a-wa" placeholder="6281234567890">
+<label>Link Instagram (lengkap https://...)</label><input id="a-ig" placeholder="https://instagram.com/millieandco">
+<label>Link TikTok</label><input id="a-tiktok" placeholder="https://tiktok.com/@millieandco">
+<label>Link Facebook</label><input id="a-fb" placeholder="https://facebook.com/millieandco">
+<label>Email</label><input id="a-email" placeholder="hello@millieandco.com">
+<label>Pesan Otomatis WA (yang muncul pas buyer klik)</label><textarea id="a-waMsg" rows="2" placeholder="Hi Millie & Co! I want to order for EID"></textarea>
+
+<h4>✍️ 4. Footer</h4>
+<label>Teks Footer</label><textarea id="a-footer" rows="2" placeholder="Millie & Co. • Ships to MY..."></textarea>
+
+<button class="save" onclick="saveAdmin()">💾 Save Changes</button>
+<button class="close" onclick="document.getElementById('adminPanel').style.display='none'">Tutup Tanpa Save</button>
+<button class="close" onclick="resetAdmin()">🔄 Reset ke Default</button>
 </div></div>
+
 <script>
-let data = JSON.parse(localStorage.getItem('millieData')) || {banner:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1600&q=80',img1:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80',img2:'https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80',img3:'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80',wa:'6281234567890'};
-let curLang='en', curCur='USD'; let rates={USD:1, MYR:4.22, AED:3.67};
-let trans={en:{bannerTitle:'Eid Gift That Touches The Heart',bannerSub:'Allah • Ka\'bah • Muhammad • Handmade Felt',heroDesc:'Handmade Felt Shadowbox Calligraphy<br>Allah • Ka\'bah • Muhammad',galleryTitle:'Our Samples',singleTitle:'Single Frame',setTitle:'Set of 3pcs',bestTag:'✦ BEST SELLER FOR EID ✦',info1:'🎁 Luxury Gift Box Included',info2:'Custom Name & Color Available'},ms:{bannerTitle:'Hadiah Eid Yang Menyentuh Hati',bannerSub:'Allah • Ka\'bah • Muhammad • Felt Buatan Tangan',heroDesc:'Kaligrafi Shadowbox Felt Buatan Tangan<br>Allah • Ka\'bah • Muhammad',galleryTitle:'Contoh Kami',singleTitle:'Frame Tunggal',setTitle:'Set 3pcs',bestTag:'✦ PALING LARIS UNTUK EID ✦',info1:'🎁 Kotak Hadiah Mewah Percuma',info2:'Custom Nama & Warna Tersedia'},ar:{bannerTitle:'هدية العيد التي تلمس القلب',bannerSub:'الله • الكعبة • محمد • فن يدوي',heroDesc:'فن الخط اليدوي المصنوع من الفلت<br>الله • الكعبة • محمد',galleryTitle:'عيناتنا',singleTitle:'إطار فردي',setTitle:'طقم 3 قطع',bestTag:'✦ الأكثر مبيعاً للعيد ✦',info1:'🎁 علبة هدايا فاخرة مجانية',info2:'تخصيص الاسم واللون متاح'}};
-function fmt(usd){let v=Math.round(usd*rates[curCur]); if(curCur==='MYR') return 'RM '+v.toLocaleString(); if(curCur==='AED') return 'AED '+v.toLocaleString(); return 'USD '+v;}
-function render(){
-document.getElementById('banner').style.backgroundImage=`url('${data.banner}')`;
-document.getElementById('img1').src=data.img1;document.getElementById('img2').src=data.img2;document.getElementById('img3').src=data.img3;
-document.getElementById('waBtn').href=`https://wa.me/${data.wa}?text=Hi%20Millie%20%26%20Co!%20I%20want%20to%20order%20for%20EID`;
-document.querySelectorAll('.p').forEach(el=>{el.textContent=fmt(+el.getAttribute('data-usd'));});
-let t=trans[curLang];for(let k in t){let el=document.getElementById(k);if(el) el.innerHTML=t[k];}
-document.body.dir=curLang==='ar'?'rtl':'ltr';
-}
-function setLang(l){curLang=l;document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('active'));document.getElementById('btn-'+l).classList.add('active');render();}
-function setCur(c){curCur=c;['USD','MYR','AED'].forEach(x=>document.getElementById('cur-'+x).classList.remove('active'));document.getElementById('cur-'+c).classList.add('active');render();}
-function openAdmin(){let pw=prompt('Masukkan password admin:');if(pw!=='millie123'){alert('Password salah!');return;}document.getElementById('a-banner').value=data.banner;document.getElementById('a-img1').value=data.img1;document.getElementById('a-img2').value=data.img2;document.getElementById('a-img3').value=data.img3;document.getElementById('a-wa').value=data.wa;document.getElementById('adminPanel').style.display='block';}
-function saveAdmin(){data.banner=document.getElementById('a-banner').value||data.banner;data.img1=document.getElementById('a-img1').value||data.img1;data.img2=document.getElementById('a-img2').value||data.img2;data.img3=document.getElementById('a-img3').value||data.img3;data.wa=document.getElementById('a-wa').value||data.wa;localStorage.setItem('millieData',JSON.stringify(data));document.getElementById('adminPanel').style.display='none';render();alert('Berhasil disimpan! ✨');}
-render();
-</script>
-</body>
-</html>
+let defaults={shopName:"Dear Dolly's Millie & Co.",tagline:"Le Petit Pochette • quds queen of the elegance",bannerTitle:"Eid Gift That Touches The Heart",bannerSub:"Allah • Ka'bah • Muhammad • Handmade Felt",banner:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1600&q=80',img1:'https://images.unsplash.com/photo-151351
