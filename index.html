@@ -118,6 +118,11 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 .nav-btns{position:sticky;top:0;z-index:60;background:#FFF9EE;padding:10px;border-bottom:1px dashed #D9B98A}
 .nav-btns button{border:1.5px solid #D9B98A;background:#fff;color:#7A5C3D;padding:11px 16px;border-radius:25px;font-weight:700;font-size:13px;cursor:pointer}
 .nav-btns button.active{background:#8B6F4E;color:#fff}
+/* BENERIN BUTTON BIAR BISA DIPENCET! */
+.nav-btns{position:sticky !important;top:0 !important;z-index:100 !important;background:#FFF9EE !important}
+.controls{position:relative !important;z-index:1 !important}
+.page{display:none !important}
+.page.active{display:block !important}
 </style>
 </head>
 <body>
@@ -288,6 +293,15 @@ let clickCount=0, clickTimer=null;
 document.getElementById('shopName').addEventListener('click',function(){clickCount++; clearTimeout(clickTimer); clickTimer=setTimeout(()=>{clickCount=0},2000); if(clickCount>=5){clickCount=0; openAdmin();}});
 if(window.location.search.includes('admin')){setTimeout(openAdmin,500);}
 render();
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-btns button').forEach(el=>el.classList.remove('active'));
+  let page=document.getElementById('page-'+p);
+  let btn=document.getElementById('btn-'+p);
+  if(page) page.classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 </script>
 </body>
 </html>
