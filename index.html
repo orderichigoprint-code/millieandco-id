@@ -235,7 +235,11 @@ let data = JSON.parse(localStorage.getItem('millieDataV2')) || {...defaults};
 let curLang='en', curCur='USD'; let rates={USD:1, MYR:4.22, AED:3.67};
 let trans={en:{bannerTitle:data.bannerTitle,bannerSub:data.bannerSub,galleryTitle:'Our Samples',singleTitle:'Single Frame',setTitle:'Set of 3pcs',bestTag:'✦ BEST SELLER FOR EID ✦',info1:'🎁 Luxury Gift Box Included',info2:'Custom Name & Color Available'},ms:{bannerTitle:'Hadiah Eid Yang Menyentuh Hati',bannerSub:'Allah • Ka\'bah • Muhammad • Felt Buatan Tangan',galleryTitle:'Contoh Kami',singleTitle:'Frame Tunggal',setTitle:'Set 3pcs',bestTag:'✦ PALING LARIS UNTUK EID ✦',info1:'🎁 Kotak Hadiah Mewah Percuma',info2:'Custom Nama & Warna Tersedia'},ar:{bannerTitle:'هدية العيد التي تلمس القلب',bannerSub:'الله • الكعبة • محمد • فن يدوي',galleryTitle:'عيناتنا',singleTitle:'إطار فردي',setTitle:'طقم 3 قطع',bestTag:'✦ الأكثر مبيعاً للعيد ✦',info1:'🎁 علبة هدايا فاخرة مجانية',info2:'تخصيص الاسم واللون متاح'}};
 function fmt(usd){let v=Math.round(usd*rates[curCur]); if(curCur==='MYR') return 'RM '+v.toLocaleString(); if(curCur==='AED') return 'AED '+v.toLocaleString(); return 'USD '+v;}
-function render(){
+function // TANGGAL + VISIT OTOMATIS
+let days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];let months=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];let now=new Date();document.getElementById('todayDate').textContent=days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+let todayKey='visit-'+now.toDateString();let v=parseInt(localStorage.getItem(todayKey)||'0')+1;localStorage.setItem(todayKey,v);document.getElementById('visitCount').textContent=v;
+function addTesti(){let n=document.getElementById('t-name').value||'Customer';let img=document.getElementById('t-img').value||'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800';let star=document.getElementById('t-star').value;let txt=document.getElementById('t-text').value||'Cantik banget!';let div=document.createElement('div');div.className='testi-card';div.innerHTML=`<img src="${img}"><div class="stars">${star}</div><b>${n}</b><p>${txt}</p>`;document.getElementById('testiGrid').prepend(div);alert('Makasih testimoninya! ✨');}
+  render(){
 document.getElementById('shopName').textContent=data.shopName;
 document.getElementById('banner').style.backgroundImage=`url('${data.banner}')`;
 document.getElementById('img1').src=data.img1;document.getElementById('img2').src=data.img2;document.getElementById('img3').src=data.img3;
