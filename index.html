@@ -164,7 +164,7 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 </div>
 </div>
 <div class="lace-flip"></div>
-<div class="footer"><span id="footerText">Millie & Co. • Ships to MY • ID • UAE • Worldwide<br>© 2026 Millie & Co. • Fellt Studio</span><br><span id="footerContact" style="font-size:11px"></span></div>
+<div class="footer"><span id="footerText">Millie & Co. • Ships to MY • ID • UAE • Worldwide<br>© 2026 Millie & Co. • Fellt Studio</span></div>
 </div>
 <button id="adminBtn" onclick="openAdmin()">⚙️ Admin</button>
 <div id="adminPanel"><div class="admin-box">
@@ -206,7 +206,6 @@ document.getElementById('img1').src=data.img1;document.getElementById('img2').sr
 document.getElementById('waBtn').href=`https://wa.me/${data.wa}?text=${encodeURIComponent(data.waMsg)}`;
 document.getElementById('socIg').href=data.ig;document.getElementById('socTiktok').href=data.tiktok;document.getElementById('socX').href=data.x;document.getElementById('socEmail').href=`mailto:${data.email}`;
 document.getElementById('footerText').innerHTML=data.footer;
-document.getElementById('footerContact').textContent=`WA: +${data.wa} • IG: ${data.ig.replace('https://','')} • Email: ${data.email}`;
 document.querySelectorAll('.p').forEach(el=>{el.textContent=fmt(+el.getAttribute('data-usd'));});
 let t=trans[curLang]; if(curLang==='en'){document.getElementById('bannerTitle').textContent=data.bannerTitle;document.getElementById('bannerSub').textContent=data.bannerSub;} else{for(let k in t){let el=document.getElementById(k);if(el) el.innerHTML=t[k];}}
 document.body.dir=curLang==='ar'?'rtl':'ltr';
