@@ -6,10 +6,11 @@
   <title>Millie &amp; Co. — Felt Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link id="dynamicGoogleFonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FFF9EE;
+      --bg-image: none;
       --surface: #FFFFFF;
       --cream: #F5EAD8;
       --cream-soft: #FFFEF9;
@@ -23,6 +24,9 @@
       --shadow: 0 10px 28px rgba(122, 92, 61, 0.07);
       --radius-card: 18px;
       --radius-pill: 999px;
+      --font-display: 'Great Vibes', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Quicksand', sans-serif;
     }
 
     * {
@@ -36,8 +40,11 @@
     }
 
     body {
-      font-family: 'Quicksand', sans-serif;
-      background: var(--bg);
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -50,7 +57,7 @@
 
     /* Top Decorative Bars */
     .floral-top {
-      background: var(--bg);
+      background: rgba(255, 249, 238, 0.92);
       text-align: center;
       padding: 7px 12px;
       font-size: 13px;
@@ -133,7 +140,7 @@
     }
 
     .banner-text h2 {
-      font-family: 'Great Vibes', cursive;
+      font-family: var(--font-display);
       font-size: 38px;
       font-weight: 400;
       line-height: 1.15;
@@ -149,7 +156,7 @@
 
     /* Hero Header */
     .hero {
-      background: var(--bg) url('https://i.ibb.co.com/Fb6bgk2c/header-lagi2.png') center / contain no-repeat;
+      background: rgba(255, 249, 238, 0.88) url('https://i.ibb.co.com/Fb6bgk2c/header-lagi2.png') center / contain no-repeat;
       text-align: center;
       padding: 36px 16px 38px;
       position: relative;
@@ -167,7 +174,7 @@
     }
 
     .hero h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-serif);
       font-size: 56px;
       font-weight: 700;
       letter-spacing: 0.8px;
@@ -301,7 +308,7 @@
 
     .section-title {
       text-align: center;
-      font-family: 'Great Vibes', cursive;
+      font-family: var(--font-display);
       font-size: 38px;
       color: var(--ink);
       margin: 10px 0 0;
@@ -442,6 +449,220 @@
       box-shadow: var(--shadow);
     }
 
+    /* Mockup Page */
+    .mockup-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .mockup-preview-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .mockup-stage {
+      background: radial-gradient(circle at top, #FFFDF9 0%, var(--cream) 100%);
+      border: 1px dashed var(--gold-border);
+      border-radius: 16px;
+      padding: 24px 14px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .mockup-frames-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shadowbox-unit {
+      border-style: solid;
+      border-radius: 10px;
+      padding: 8px;
+      background: #FFFDF9;
+      box-shadow: 0 12px 24px rgba(23, 39, 66, 0.16), inset 0 0 0 1px rgba(217, 185, 138, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .shadowbox-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      border: 1px dashed rgba(122, 92, 61, 0.45);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(110, 144, 181, 0.16) 0px,
+          rgba(110, 144, 181, 0.16) 12px,
+          rgba(255, 249, 238, 0.92) 12px,
+          rgba(255, 249, 238, 0.92) 24px
+        );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .shadowbox-inner img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #D9B98A;
+      margin-bottom: 5px;
+    }
+
+    .shadowbox-label {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      color: #172742;
+      line-height: 1.1;
+    }
+
+    .shadowbox-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-warm);
+      margin-top: 2px;
+    }
+
+    .mockup-caption-bar {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mockup-caption-bar small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .control-group {
+      margin-bottom: 14px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .pill-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-opt {
+      border: 1.5px solid var(--gold-border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-opt.active,
+    .pill-opt:hover {
+      background: var(--ink-warm);
+      color: var(--bg);
+      border-color: var(--ink-warm);
+    }
+
+    .mockup-select,
+    .mockup-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .custom-color-row {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .custom-color-row.show {
+      display: flex;
+    }
+
+    .custom-color-row input[type="color"] {
+      width: 44px;
+      height: 36px;
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .shipping-box {
+      background: var(--cream);
+      border: 1.5px dashed var(--gold-border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+
+    .shipping-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      font-weight: 700;
+    }
+
+    .shipping-line.total {
+      border-top: 1px dashed var(--gold-border);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .shipping-note {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
     /* Testimonials */
     .testi-grid {
       display: grid;
@@ -551,15 +772,17 @@
       background: var(--ink-warm);
       color: var(--bg);
       text-align: center;
-      padding: 15px 20px;
+      padding: 14px 20px;
       border-radius: var(--radius-pill);
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
-      margin: 18px auto 14px;
+      font-size: 14.5px;
+      margin: 14px auto 10px;
       max-width: 420px;
       box-shadow: 0 8px 20px rgba(122, 92, 61, 0.2);
       transition: transform 0.18s ease, background 0.18s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -607,10 +830,10 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(45, 33, 20, 0.62);
-      backdrop-filter: blur(3px);
+      background: rgba(45, 33, 20, 0.65);
+      backdrop-filter: blur(4px);
       z-index: 200;
-      padding: 16px;
+      padding: 14px;
       overflow: auto;
     }
 
@@ -618,16 +841,68 @@
       background: var(--surface);
       border: 2px solid var(--gold-border);
       border-radius: 22px;
-      padding: 22px;
-      max-width: 460px;
-      margin: 16px auto;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      padding: 20px;
+      max-width: 560px;
+      margin: 12px auto;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .admin-box h3 {
       font-size: 18px;
-      margin-bottom: 10px;
       color: var(--ink);
+    }
+
+    .admin-close-x {
+      border: 1px solid var(--gold-border);
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--gold-border);
+    }
+
+    .admin-tab-btn {
+      border: 1px solid var(--gold-border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--ink-warm);
+      color: var(--bg);
+      border-color: var(--ink-warm);
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
     }
 
     .admin-box label {
@@ -639,7 +914,8 @@
     }
 
     .admin-box input,
-    .admin-box textarea {
+    .admin-box textarea,
+    .admin-box select {
       width: 100%;
       padding: 9px 12px;
       margin: 4px 0 2px;
@@ -651,13 +927,96 @@
       font-size: 13px;
     }
 
+    .rekap-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+
+    .rekap-stat {
+      background: var(--cream);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .rekap-stat small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .rekap-stat strong {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .rekap-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .rekap-item {
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .rekap-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rekap-item-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .rekap-inline-form {
+      background: var(--cream);
+      border: 1px dashed var(--gold-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .admin-mini-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .admin-mini-btns button {
+      flex: 1;
+      min-width: 120px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .admin-actions {
       display: grid;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--gold-border);
     }
 
-    .admin-box button {
+    .admin-box .main-btn {
       width: 100%;
       padding: 11px;
       border: none;
@@ -774,7 +1133,8 @@
         height: 250px;
       }
 
-      .two-col {
+      .two-col,
+      .mockup-layout {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 24px;
@@ -789,10 +1149,10 @@
   </style>
 </head>
 <body>
-  <div class="floral-top">✦ * ✦ * ✦ * ✦ * ✦ * ✦ * ✦</div>
+  <div class="floral-top" id="floralTop">✦ * ✦ * ✦ * ✦ * ✦ * ✦ * ✦</div>
 
   <div class="top-bar">
-    <span>✦ YOUR WORLD, BUT TINY! ✦</span>
+    <span id="topBarText">✦ YOUR WORLD, BUT TINY! ✦</span>
     <span class="cur-top" role="group" aria-label="Currency selector">
       <button type="button" onclick="setCur('USD')" id="cur-USD" class="active">USD $</button>
       <button type="button" onclick="setCur('MYR')" id="cur-MYR">MYR RM</button>
@@ -807,20 +1167,21 @@
     </div>
   </div>
 
-  <header class="hero">
+  <header class="hero" id="heroSection">
     <h1 id="shopName" title="Tap 5 times to open Admin">Millie &amp; Co.</h1>
-    <div class="hero-desc">CUSTOM FELT SHADOWBOX DIORAMA &amp; CALLIGRAPHY</div>
-    <div><span class="badge">Handmade With Love • 7–14 Days</span></div>
+    <div class="hero-desc" id="heroDesc">CUSTOM FELT SHADOWBOX DIORAMA &amp; CALLIGRAPHY</div>
+    <div><span class="badge" id="heroBadge">Handmade With Love • 7–14 Days</span></div>
   </header>
 
   <div class="date-bar">
     <span id="todayDate">Mon, 21 Dec 2026</span>
-    <small>👀 <span id="visitCount">0</span> visits today • Thank you for visiting! 💙</small>
+    <small>👀 <span id="visitCount">0</span> <span id="visitLabel">visits today • Thank you for visiting! 💙</span></small>
   </div>
 
   <nav class="nav-btns" aria-label="Primary sections">
     <button type="button" onclick="showPage('home')" id="btn-home" class="active">🏠 Home</button>
     <button type="button" onclick="showPage('pricelist')" id="btn-pricelist">💰 Pricelist</button>
+    <button type="button" onclick="showPage('mockup')" id="btn-mockup">🖼️ Mockup</button>
     <button type="button" onclick="showPage('testimoni')" id="btn-testimoni">⭐ Testimoni</button>
     <button type="button" onclick="showPage('order')" id="btn-order">💌 Order</button>
   </nav>
@@ -831,19 +1192,19 @@
   <div id="page-home" class="page active">
     <div class="container">
       <div class="section-title" id="galleryTitle">Our Samples</div>
-      <p class="subtitle">🌼 THE SKY SINGING FOR HER BEAUTY 🌼</p>
+      <p class="subtitle" id="gallerySub">🌼 THE SKY SINGING FOR HER BEAUTY 🌼</p>
       <div class="gallery">
         <div class="gallery-item">
-          <img id="img1" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80" alt="Allah shadowbox sample" />
-          <p>Allah</p>
+          <img id="img1" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80" alt="Sample 1" />
+          <p id="lbl1">Allah</p>
         </div>
         <div class="gallery-item">
-          <img id="img2" src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80" alt="Ka'bah shadowbox sample" />
-          <p>Ka'bah</p>
+          <img id="img2" src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80" alt="Sample 2" />
+          <p id="lbl2">Ka'bah</p>
         </div>
         <div class="gallery-item">
-          <img id="img3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80" alt="Muhammad shadowbox sample" />
-          <p>Muhammad</p>
+          <img id="img3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80" alt="Sample 3" />
+          <p id="lbl3">Muhammad</p>
         </div>
       </div>
     </div>
@@ -854,8 +1215,8 @@
     <div class="container">
       <div class="two-col">
         <div>
-          <div class="section-title">Single Frame</div>
-          <p class="subtitle">— FOR YOUR PRAYER ROOM —</p>
+          <div class="section-title" id="singleTitle">Single Frame</div>
+          <p class="subtitle" id="singleSub">— FOR YOUR PRAYER ROOM —</p>
           <div class="card">
             <div class="row">
               <div class="name">Mini<small>15 x 15 cm</small></div>
@@ -877,10 +1238,10 @@
         </div>
 
         <div>
-          <div class="section-title">Set of 3pcs</div>
-          <p class="subtitle">— BEST SELLER FOR EID —</p>
+          <div class="section-title" id="setTitle">Set of 3pcs</div>
+          <p class="subtitle" id="setSub">— BEST SELLER FOR EID —</p>
           <div class="card best">
-            <div class="best-tag">✦ BEST SELLER FOR EID ✦</div>
+            <div class="best-tag" id="bestTag">✦ BEST SELLER FOR EID ✦</div>
             <div class="row">
               <div class="name">Set Mini<small>15 x 15 cm x 3</small></div>
               <div class="price"><span class="p" data-usd="95">USD 95</span><small>+ Shipping</small></div>
@@ -901,7 +1262,7 @@
         </div>
       </div>
 
-      <div class="info">
+      <div class="info" id="infoBox">
         🐰<br />
         <b>🎁 Luxury Gift Box Included</b><br />
         Custom Name &amp; Color Available<br />
@@ -911,27 +1272,116 @@
     </div>
   </div>
 
+  <!-- MOCKUP PAGE -->
+  <div id="page-mockup" class="page">
+    <div class="container">
+      <div class="section-title" id="mockupTitle">Shadowbox Mockup</div>
+      <p class="subtitle" id="mockupSub">— PREVIEW FRAME SIZE, COLOR &amp; SHIPPING FROM JAKARTA —</p>
+
+      <div class="mockup-layout">
+        <div class="mockup-preview-card">
+          <div class="mockup-stage">
+            <div class="mockup-frames-row" id="mockupFramesRow"></div>
+          </div>
+          <div class="mockup-caption-bar">
+            <span id="mockupSummaryText">Single Frame • Small (20 x 20 cm) • Natural Wood</span>
+            <small id="mockupDetailText">Handmade felt doll, lace &amp; ribbon preview • Ships from Jakarta, Indonesia</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="control-group">
+            <span class="control-label">1. Package Mode</span>
+            <div class="pill-options" id="modeOptions">
+              <button type="button" class="pill-opt active" data-mode="single" onclick="setMockupMode('single')">Single Frame</button>
+              <button type="button" class="pill-opt" data-mode="set3" onclick="setMockupMode('set3')">Set of 3pcs</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. Frame Size</span>
+            <div class="pill-options" id="sizeOptions">
+              <button type="button" class="pill-opt" data-size="mini" onclick="setMockupSize('mini')">Mini (15×15)</button>
+              <button type="button" class="pill-opt active" data-size="small" onclick="setMockupSize('small')">Small (20×20)</button>
+              <button type="button" class="pill-opt" data-size="medium" onclick="setMockupSize('medium')">Medium (20×30)</button>
+              <button type="button" class="pill-opt" data-size="large" onclick="setMockupSize('large')">Large (30×40)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">3. Frame Color</span>
+            <div class="pill-options" id="colorOptions">
+              <button type="button" class="pill-opt" data-color="black" onclick="setMockupColor('black')">Black</button>
+              <button type="button" class="pill-opt" data-color="white" onclick="setMockupColor('white')">White</button>
+              <button type="button" class="pill-opt active" data-color="wood" onclick="setMockupColor('wood')">Natural Wood</button>
+              <button type="button" class="pill-opt" data-color="custom" onclick="setMockupColor('custom')">Custom</button>
+            </div>
+            <div class="custom-color-row" id="customColorRow">
+              <input type="color" id="customHexInput" value="#6E90B5" aria-label="Pick custom frame color" onchange="updateMockup()" />
+              <input type="text" id="customColorNote" class="mockup-input" placeholder="Custom color note (e.g., French Blue / Champagne)" oninput="updateMockup()" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="shippingDest">4. Estimated Shipping (From Jakarta, Indonesia)</label>
+            <select id="shippingDest" class="mockup-select" onchange="updateMockup()">
+              <option value="malaysia" selected>Malaysia (Air Express from Jakarta)</option>
+              <option value="international">International / Worldwide (Air Courier from Jakarta)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="mockupCustomerName">Customer Name (Optional for Order Recap)</label>
+            <input type="text" id="mockupCustomerName" class="mockup-input" placeholder="Your name for order recap" />
+          </div>
+
+          <div class="shipping-box">
+            <div class="shipping-line">
+              <span>Frame Price</span>
+              <span id="mockFramePrice">USD 55</span>
+            </div>
+            <div class="shipping-line">
+              <span>Est. Shipping (JKT → <span id="mockDestLabel">Malaysia</span>)</span>
+              <span id="mockShipPrice">USD 12</span>
+            </div>
+            <div class="shipping-line total">
+              <span>Estimated Total</span>
+              <span id="mockTotalPrice">USD 67</span>
+            </div>
+            <div class="shipping-note" id="shippingNote">
+              Estimate from Jakarta, Indonesia (includes protective packaging). Medium &amp; Large qualify for free shipping promo.
+            </div>
+          </div>
+
+          <button type="button" class="btn" style="max-width:100%;" onclick="orderMockupWA()">
+            Send Mockup Specs to WhatsApp 💌
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TESTIMONI PAGE -->
   <div id="page-testimoni" class="page">
     <div class="container">
-      <div class="section-title">Testimoni</div>
-      <p class="subtitle">— WHAT THEY SAY ABOUT MILLIE &amp; CO. —</p>
+      <div class="section-title" id="testiTitle">Testimoni</div>
+      <p class="subtitle" id="testiSub">— WHAT THEY SAY ABOUT MILLIE &amp; CO. —</p>
 
       <div class="testi-grid" id="testiGrid">
         <div class="testi-card">
-          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800" alt="Aisyah review photo" />
+          <img id="tImg1" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800" alt="Aisyah review photo" />
           <div class="stars">★★★★★</div>
           <b>Aisyah • Malaysia 🇲🇾</b>
           <p>MasyaAllah cantik banget! Kotaknya mewah, feltnya rapi! Buat hadiah Eid ke mama, mama nangis! 🥹💙</p>
         </div>
         <div class="testi-card">
-          <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800" alt="Fatima review photo" />
+          <img id="tImg2" src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800" alt="Fatima review photo" />
           <div class="stars">★★★★★</div>
           <b>Fatima • UAE 🇦🇪</b>
           <p>Quality is amazing! The Ka'bah detail is so tiny &amp; perfect. Shipping fast to Dubai!</p>
         </div>
         <div class="testi-card">
-          <img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800" alt="Sarah review photo" />
+          <img id="tImg3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800" alt="Sarah review photo" />
           <div class="stars">★★★★★</div>
           <b>Sarah • Indonesia 🇮🇩</b>
           <p>Udah order 2x! Selalu puas! Adminnya ramah banget, custom nama bisa!</p>
@@ -957,9 +1407,9 @@
   <!-- ORDER PAGE -->
   <div id="page-order" class="page">
     <div class="container">
-      <div class="section-title">Order</div>
-      <p class="subtitle">— LET'S MAKE YOURS —</p>
-      <a class="btn" id="waBtn" href="https://wa.me/6281234567890?text=Hi%20Millie!%20I%20want%20to%20order%20for%20EID">Order via WhatsApp 💌</a>
+      <div class="section-title" id="orderTitle">Order</div>
+      <p class="subtitle" id="orderSub">— LET'S MAKE YOURS —</p>
+      <a class="btn" id="waBtn" href="https://wa.me/6281234567890?text=Hi%20Millie!%20I%20want%20to%20order%20for%20EID" onclick="recordOrder('Direct Order Page', 'General / Eid Order', 35)">Order via WhatsApp 💌</a>
       <div class="socials">
         <a id="socIg" href="https://instagram.com/millieandco.id" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
         <a id="socTiktok" href="https://tiktok.com/@millieandco.id" target="_blank" rel="noopener noreferrer">🎵 TikTok</a>
@@ -978,52 +1428,192 @@
   <!-- ADMIN PANEL -->
   <div id="adminPanel">
     <div class="admin-box">
-      <h3>Admin Panel - Millie &amp; Co. 🔐</h3>
-      <label for="a-shopName">Nama Toko</label>
-      <input id="a-shopName" />
-      <label for="a-bannerTitle">Judul Banner</label>
-      <input id="a-bannerTitle" />
-      <label for="a-bannerSub">Sub Banner</label>
-      <input id="a-bannerSub" />
-      <label for="a-banner">Link Banner</label>
-      <input id="a-banner" />
-      <label for="a-img1">Foto 1</label>
-      <input id="a-img1" />
-      <label for="a-img2">Foto 2</label>
-      <input id="a-img2" />
-      <label for="a-img3">Foto 3</label>
-      <input id="a-img3" />
-      <label for="a-wa">Nomor WhatsApp</label>
-      <input id="a-wa" />
-      <label for="a-ig">Link Instagram</label>
-      <input id="a-ig" />
-      <label for="a-tiktok">Link TikTok</label>
-      <input id="a-tiktok" />
-      <label for="a-x">Link X</label>
-      <input id="a-x" />
-      <label for="a-email">Email</label>
-      <input id="a-email" />
-      <label for="a-waMsg">Pesan WA</label>
-      <textarea id="a-waMsg" rows="2"></textarea>
-      <label for="a-footer">Teks Footer</label>
-      <textarea id="a-footer" rows="2"></textarea>
+      <div class="admin-top">
+        <h3>Admin Panel - Millie &amp; Co. 🔐</h3>
+        <button type="button" class="admin-close-x" onclick="closeAdmin()">✕ Tutup</button>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab-btn active" data-tab="rekap" onclick="switchAdminTab('rekap')">📋 Rekap Order</button>
+        <button type="button" class="admin-tab-btn" data-tab="teks" onclick="switchAdminTab('teks')">✍️ Tulisan</button>
+        <button type="button" class="admin-tab-btn" data-tab="foto" onclick="switchAdminTab('foto')">🖼️ Foto</button>
+        <button type="button" class="admin-tab-btn" data-tab="tampilan" onclick="switchAdminTab('tampilan')">🎨 Font &amp; BG</button>
+        <button type="button" class="admin-tab-btn" data-tab="kontak" onclick="switchAdminTab('kontak')">📞 Kontak</button>
+      </div>
+
+      <!-- TAB 1: REKAP ORDER OTOMATIS -->
+      <div id="tab-rekap" class="admin-section active">
+        <div class="rekap-summary">
+          <div class="rekap-stat">
+            <small>TOTAL ORDER TERCATAT</small>
+            <strong id="rekapCount">0 Order</strong>
+          </div>
+          <div class="rekap-stat">
+            <small>ESTIMASI TOTAL NILAI</small>
+            <strong id="rekapTotal">USD 0</strong>
+          </div>
+        </div>
+
+        <div class="rekap-list" id="rekapList"></div>
+
+        <div class="admin-mini-btns">
+          <button type="button" style="background:var(--cream);color:var(--ink);border:1px solid var(--gold-border);" onclick="copyOrdersCSV()">📋 Copy CSV</button>
+          <button type="button" style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;" onclick="clearOrders()">🗑️ Hapus Rekap</button>
+        </div>
+
+        <div class="rekap-inline-form">
+          <b style="font-size:12.5px;">+ Tambah Manual ke Rekap</b>
+          <label for="m-cust">Nama Customer</label>
+          <input id="m-cust" placeholder="Contoh: Aisyah (KL)" />
+          <label for="m-item">Detail Frame / Warna / Tujuan</label>
+          <input id="m-item" placeholder="Contoh: Set Small • Natural Wood • Malaysia" />
+          <label for="m-usd">Estimasi Nilai (USD)</label>
+          <input id="m-usd" type="number" min="0" step="1" placeholder="Contoh: 149" />
+          <button type="button" class="main-btn" style="background:var(--ink-warm);color:#fff;margin-top:8px;" onclick="addManualOrder()">+ Simpan ke Rekap</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: GANTI SEMUA TULISAN -->
+      <div id="tab-teks" class="admin-section">
+        <label for="a-topBar">Teks Top Bar</label>
+        <input id="a-topBar" />
+        <label for="a-shopName">Nama Toko (Hero H1)</label>
+        <input id="a-shopName" />
+        <label for="a-heroDesc">Deskripsi Hero</label>
+        <input id="a-heroDesc" />
+        <label for="a-heroBadge">Badge Hero</label>
+        <input id="a-heroBadge" />
+        <label for="a-bannerTitle">Judul Banner</label>
+        <input id="a-bannerTitle" />
+        <label for="a-bannerSub">Sub Banner</label>
+        <input id="a-bannerSub" />
+        <label for="a-galleryTitle">Judul Galeri</label>
+        <input id="a-galleryTitle" />
+        <label for="a-gallerySub">Sub Galeri</label>
+        <input id="a-gallerySub" />
+        <label for="a-lbl1">Label Foto 1</label>
+        <input id="a-lbl1" />
+        <label for="a-lbl2">Label Foto 2</label>
+        <input id="a-lbl2" />
+        <label for="a-lbl3">Label Foto 3</label>
+        <input id="a-lbl3" />
+        <label for="a-infoBox">Teks Kotak Info Pricelist (support HTML/BR)</label>
+        <textarea id="a-infoBox" rows="4"></textarea>
+        <label for="a-footer">Teks Footer (support BR)</label>
+        <textarea id="a-footer" rows="2"></textarea>
+      </div>
+
+      <!-- TAB 3: GANTI FOTO -->
+      <div id="tab-foto" class="admin-section">
+        <label for="a-banner">Link Foto Banner</label>
+        <input id="a-banner" />
+        <label for="a-img1">Link Foto Sampel 1</label>
+        <input id="a-img1" />
+        <label for="a-img2">Link Foto Sampel 2</label>
+        <input id="a-img2" />
+        <label for="a-img3">Link Foto Sampel 3</label>
+        <input id="a-img3" />
+        <label for="a-tImg1">Link Foto Testimoni 1</label>
+        <input id="a-tImg1" />
+        <label for="a-tImg2">Link Foto Testimoni 2</label>
+        <input id="a-tImg2" />
+        <label for="a-tImg3">Link Foto Testimoni 3</label>
+        <input id="a-tImg3" />
+      </div>
+
+      <!-- TAB 4: GANTI FONT & BACKGROUND -->
+      <div id="tab-tampilan" class="admin-section">
+        <label for="a-fontDisplay">Font Script / Judul Besar</label>
+        <select id="a-fontDisplay">
+          <option value="'Great Vibes', cursive">Great Vibes (Script Klasik)</option>
+          <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond (Editorial Serif)</option>
+          <option value="'Playfair Display', Georgia, serif">Playfair Display (Romantic Serif)</option>
+        </select>
+
+        <label for="a-fontSerif">Font Nama Toko &amp; Frame</label>
+        <select id="a-fontSerif">
+          <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+          <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+          <option value="'Lora', Georgia, serif">Lora</option>
+        </select>
+
+        <label for="a-fontBody">Font Teks Utama</label>
+        <select id="a-fontBody">
+          <option value="'Quicksand', sans-serif">Quicksand (Soft &amp; Cute)</option>
+          <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Clean Modern)</option>
+          <option value="'Lora', Georgia, serif">Lora (Warm Storybook)</option>
+        </select>
+
+        <label for="a-bgColor">Warna Background Utama</label>
+        <input id="a-bgColor" type="color" style="height:40px;padding:3px;" />
+
+        <label for="a-surfaceColor">Warna Kartu / Box</label>
+        <input id="a-surfaceColor" type="color" style="height:40px;padding:3px;" />
+
+        <label for="a-bgPreset">Preset Pattern / Background Web</label>
+        <select id="a-bgPreset" onchange="syncBgUrlInput()">
+          <option value="none">Polos Warna Background</option>
+          <option value="coquette-stripes">Garis Coquette Biru &amp; Gading</option>
+          <option value="polka-cream">Polkadot Lembut Cream</option>
+          <option value="custom-url">Pakai Link Gambar Custom</option>
+        </select>
+
+        <label for="a-bgImageUrl">Link Gambar Background (Jika pilih Custom)</label>
+        <input id="a-bgImageUrl" placeholder="https://..." />
+      </div>
+
+      <!-- TAB 5: GANTI KONTAK -->
+      <div id="tab-kontak" class="admin-section">
+        <label for="a-wa">Nomor WhatsApp (format internasional, mis. 6281234567890)</label>
+        <input id="a-wa" />
+        <label for="a-waMsg">Pesan Default WhatsApp</label>
+        <textarea id="a-waMsg" rows="2"></textarea>
+        <label for="a-ig">Link Instagram</label>
+        <input id="a-ig" />
+        <label for="a-tiktok">Link TikTok</label>
+        <input id="a-tiktok" />
+        <label for="a-x">Link X</label>
+        <input id="a-x" />
+        <label for="a-email">Email</label>
+        <input id="a-email" />
+      </div>
+
       <div class="admin-actions">
-        <button type="button" style="background:#8B6F4E;color:#fff" onclick="saveAdmin()">💾 Save Changes</button>
-        <button type="button" style="background:#F5EAD8;color:#7A5C3D" onclick="document.getElementById('adminPanel').style.display='none'">Tutup</button>
-        <button type="button" style="background:#eee;color:#555" onclick="resetAdmin()">🔄 Reset</button>
+        <button type="button" class="main-btn" style="background:#8B6F4E;color:#fff" onclick="saveAdmin()">💾 Save Changes</button>
+        <button type="button" class="main-btn" style="background:#F5EAD8;color:#7A5C3D" onclick="closeAdmin()">Tutup</button>
+        <button type="button" class="main-btn" style="background:#eee;color:#555" onclick="resetAdmin()">🔄 Reset All</button>
       </div>
     </div>
   </div>
 
   <script>
     const defaults = {
+      topBarText: "✦ YOUR WORLD, BUT TINY! ✦",
       shopName: "Millie & Co.",
+      heroDesc: "CUSTOM FELT SHADOWBOX DIORAMA & CALLIGRAPHY",
+      heroBadge: "Handmade With Love • 7–14 Days",
       bannerTitle: "Eid Gift That Touches The Heart",
       bannerSub: "Allah • Ka'bah • Muhammad • Handmade Felt",
+      galleryTitle: "Our Samples",
+      gallerySub: "🌼 THE SKY SINGING FOR HER BEAUTY 🌼",
+      lbl1: "Allah",
+      lbl2: "Ka'bah",
+      lbl3: "Muhammad",
+      infoBox: "🐰<br /><b>🎁 Luxury Gift Box Included</b><br />Custom Name &amp; Color Available<br /><i>A tiny world of yours in shadowbox wooden frame.</i><br /><span style=\"font-size:11px\">Personal &amp; Custom, A Storybook Treat 🌼</span>",
       banner: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1600&q=80",
       img1: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80",
       img2: "https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80",
       img3: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80",
+      tImg1: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800",
+      tImg2: "https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800",
+      tImg3: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800",
+      fontDisplay: "'Great Vibes', cursive",
+      fontSerif: "'Cormorant Garamond', Georgia, serif",
+      fontBody: "'Quicksand', sans-serif",
+      bgColor: "#FFF9EE",
+      surfaceColor: "#FFFFFF",
+      bgPreset: "none",
+      bgImageUrl: "",
       wa: "6281234567890",
       ig: "https://instagram.com/millieandco.id",
       tiktok: "https://tiktok.com/@millieandco.id",
@@ -1033,15 +1623,249 @@
       footer: "Millie & Co. • Ships to MY • ID • UAE • Worldwide<br />© 2026 Millie & Co. • Felt Studio"
     };
 
-    let data = { ...defaults, ...(JSON.parse(localStorage.getItem("millieDataV2")) || {}) };
+    let data = { ...defaults, ...(JSON.parse(localStorage.getItem("millieDataV3")) || {}) };
+    let orders = JSON.parse(localStorage.getItem("millieOrdersV1")) || [];
     let curCur = "USD";
     const rates = { USD: 1, MYR: 4.22, AED: 3.67 };
 
+    const mockupSizes = {
+      mini: { label: "Mini", dims: "15 x 15 cm", singleUSD: 35, set3USD: 95, w: 112, h: 112, shipMY: 10, shipIntl: 18 },
+      small: { label: "Small", dims: "20 x 20 cm", singleUSD: 55, set3USD: 149, w: 136, h: 136, shipMY: 12, shipIntl: 22 },
+      medium: { label: "Medium", dims: "20 x 30 cm", singleUSD: 105, set3USD: 245, w: 132, h: 176, shipMY: 0, shipIntl: 0 },
+      large: { label: "Large", dims: "30 x 40 cm", singleUSD: 151, set3USD: 354, w: 156, h: 196, shipMY: 0, shipIntl: 0 }
+    };
+
+    let mockMode = "single";
+    let mockSize = "small";
+    let mockColor = "wood";
+
     function fmt(u) {
-      const v = Math.round(u * rates[curCur]);
+      const v = Math.round(Number(u || 0) * rates[curCur]);
       if (curCur === "MYR") return "RM " + v.toLocaleString();
       if (curCur === "AED") return "AED " + v.toLocaleString();
       return "USD " + v;
+    }
+
+    function getBackgroundCSS() {
+      if (data.bgPreset === "coquette-stripes") {
+        return "repeating-linear-gradient(90deg, rgba(110, 144, 181, 0.14) 0px, rgba(110, 144, 181, 0.14) 28px, rgba(255, 249, 238, 0.88) 28px, rgba(255, 249, 238, 0.88) 56px)";
+      }
+      if (data.bgPreset === "polka-cream") {
+        return "radial-gradient(rgba(217, 185, 138, 0.34) 1.5px, transparent 1.5px)";
+      }
+      if (data.bgPreset === "custom-url" && data.bgImageUrl.trim()) {
+        return `url('${data.bgImageUrl.trim()}')`;
+      }
+      return "none";
+    }
+
+    function applyThemeStyles() {
+      const root = document.documentElement;
+      root.style.setProperty("--font-display", data.fontDisplay);
+      root.style.setProperty("--font-serif", data.fontSerif);
+      root.style.setProperty("--font-body", data.fontBody);
+      root.style.setProperty("--bg", data.bgColor);
+      root.style.setProperty("--surface", data.surfaceColor);
+      root.style.setProperty("--bg-image", getBackgroundCSS());
+
+      if (data.bgPreset === "polka-cream") {
+        document.body.style.backgroundSize = "22px 22px";
+      } else if (data.bgPreset === "custom-url") {
+        document.body.style.backgroundSize = "cover";
+      } else {
+        document.body.style.backgroundSize = "auto";
+      }
+    }
+
+    function recordOrder(source, summary, totalUSD) {
+      const custInput = document.getElementById("mockupCustomerName");
+      const customer = (custInput && custInput.value.trim()) ? custInput.value.trim() : "Guest Customer";
+      const entry = {
+        id: "ORD-" + Date.now().toString().slice(-5),
+        time: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        source,
+        customer,
+        summary,
+        totalUSD: Number(totalUSD || 0)
+      };
+      orders.unshift(entry);
+      localStorage.setItem("millieOrdersV1", JSON.stringify(orders));
+      renderOrderRecap();
+    }
+
+    function addManualOrder() {
+      const cust = (document.getElementById("m-cust").value || "").trim() || "Manual Customer";
+      const item = (document.getElementById("m-item").value || "").trim() || "Custom Shadowbox";
+      const usd = parseFloat(document.getElementById("m-usd").value || "0") || 0;
+      orders.unshift({
+        id: "ORD-" + Date.now().toString().slice(-5),
+        time: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        source: "Admin Manual",
+        customer: cust,
+        summary: item,
+        totalUSD: usd
+      });
+      localStorage.setItem("millieOrdersV1", JSON.stringify(orders));
+      document.getElementById("m-cust").value = "";
+      document.getElementById("m-item").value = "";
+      document.getElementById("m-usd").value = "";
+      renderOrderRecap();
+    }
+
+    function clearOrders() {
+      if (!confirm("Hapus semua rekap order?")) return;
+      orders = [];
+      localStorage.setItem("millieOrdersV1", JSON.stringify(orders));
+      renderOrderRecap();
+    }
+
+    function copyOrdersCSV() {
+      if (orders.length === 0) {
+        alert("Belum ada data rekap order.");
+        return;
+      }
+      const header = ["ID", "Waktu", "Sumber", "Customer", "Detail", "Total_USD"].join(",");
+      const rows = orders.map((o) =>
+        [o.id, o.time, o.source, o.customer, o.summary, o.totalUSD]
+          .map((val) => `"${String(val).replace(/"/g, '""')}"`)
+          .join(",")
+      );
+      const csv = [header, ...rows].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(csv).then(() => alert("Rekap order (CSV) berhasil disalin!"));
+      } else {
+        prompt("Salin CSV berikut:", csv);
+      }
+    }
+
+    function renderOrderRecap() {
+      const countEl = document.getElementById("rekapCount");
+      const totalEl = document.getElementById("rekapTotal");
+      const listEl = document.getElementById("rekapList");
+      if (!countEl || !totalEl || !listEl) return;
+
+      const sumUSD = orders.reduce((acc, o) => acc + (Number(o.totalUSD) || 0), 0);
+      countEl.textContent = `${orders.length} Order`;
+      totalEl.textContent = fmt(sumUSD);
+
+      if (orders.length === 0) {
+        listEl.innerHTML = `<div class="rekap-item"><div class="rekap-item-meta">Belum ada order tercatat. Klik tombol Order di halaman Mockup atau Order untuk mencatat otomatis.</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = orders.map((o) => `
+        <div class="rekap-item">
+          <div class="rekap-item-top">
+            <span>${o.id} • ${o.customer}</span>
+            <span>${fmt(o.totalUSD)}</span>
+          </div>
+          <div class="rekap-item-meta">${o.summary} (${o.source}) • ${o.time}</div>
+        </div>
+      `).join("");
+    }
+
+    function getFrameBorderStyle() {
+      if (mockColor === "black") return { color: "#222222", name: "Black" };
+      if (mockColor === "white") return { color: "#F4F2EE", name: "White" };
+      if (mockColor === "wood") return { color: "#C59B6D", name: "Natural Wood" };
+      const hex = document.getElementById("customHexInput").value || "#6E90B5";
+      const note = document.getElementById("customColorNote").value.trim();
+      return { color: hex, name: note ? `Custom (${note})` : `Custom (${hex.toUpperCase()})` };
+    }
+
+    function setMockupMode(mode) {
+      mockMode = mode;
+      document.querySelectorAll("#modeOptions .pill-opt").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
+      updateMockup();
+    }
+
+    function setMockupSize(size) {
+      mockSize = size;
+      document.querySelectorAll("#sizeOptions .pill-opt").forEach((b) => {
+        b.classList.toggle("active", b.dataset.size === size);
+      });
+      updateMockup();
+    }
+
+    function setMockupColor(color) {
+      mockColor = color;
+      document.querySelectorAll("#colorOptions .pill-opt").forEach((b) => {
+        b.classList.toggle("active", b.dataset.color === color);
+      });
+      document.getElementById("customColorRow").classList.toggle("show", color === "custom");
+      updateMockup();
+    }
+
+    function updateMockup() {
+      const sz = mockupSizes[mockSize];
+      const frame = getFrameBorderStyle();
+      const dest = document.getElementById("shippingDest").value;
+      const count = mockMode === "set3" ? 3 : 1;
+      const framePriceUSD = mockMode === "set3" ? sz.set3USD : sz.singleUSD;
+
+      let shipUSD = dest === "malaysia" ? sz.shipMY : sz.shipIntl;
+      if (mockMode === "set3" && shipUSD > 0) {
+        shipUSD = Math.round(shipUSD * 1.6);
+      }
+
+      const scale = mockMode === "set3" ? 0.72 : 1;
+      const boxW = Math.round(sz.w * scale);
+      const boxH = Math.round(sz.h * scale);
+      const sampleImgs = [data.img1, data.img2, data.img3];
+      const sampleTitles = [data.lbl1, data.lbl2, data.lbl3];
+
+      const framesRow = document.getElementById("mockupFramesRow");
+      framesRow.innerHTML = Array.from({ length: count }).map((_, idx) => `
+        <div class="shadowbox-unit" style="width:${boxW}px;height:${boxH}px;border-color:${frame.color};border-width:${mockMode === "set3" ? "7px" : "9px"};">
+          <div class="shadowbox-inner">
+            <img src="${sampleImgs[idx % sampleImgs.length]}" alt="${sampleTitles[idx % sampleTitles.length]} preview" />
+            <div class="shadowbox-label">${count === 3 ? sampleTitles[idx] : sz.label}</div>
+            <div class="shadowbox-sub">${sz.dims}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const modeLabel = mockMode === "set3" ? "Set of 3pcs" : "Single Frame";
+      document.getElementById("mockupSummaryText").textContent =
+        `${modeLabel} • ${sz.label} (${sz.dims}${count === 3 ? " × 3" : ""}) • ${frame.name}`;
+
+      document.getElementById("mockFramePrice").textContent = fmt(framePriceUSD);
+      document.getElementById("mockDestLabel").textContent = dest === "malaysia" ? "Malaysia" : "International";
+      document.getElementById("mockShipPrice").textContent = shipUSD === 0 ? "FREE ✨" : fmt(shipUSD);
+      document.getElementById("mockTotalPrice").textContent = fmt(framePriceUSD + shipUSD);
+
+      document.getElementById("shippingNote").textContent = shipUSD === 0
+        ? "Estimated from Jakarta, Indonesia — qualifies for Free Shipping on Medium & Large sizes!"
+        : "Estimated air shipping from Jakarta, Indonesia (customs/duties by destination may apply).";
+    }
+
+    function orderMockupWA() {
+      const sz = mockupSizes[mockSize];
+      const frame = getFrameBorderStyle();
+      const dest = document.getElementById("shippingDest").value;
+      const destText = dest === "malaysia" ? "Malaysia" : "International";
+      const modeText = mockMode === "set3" ? "Set of 3pcs" : "Single Frame";
+      const framePriceUSD = mockMode === "set3" ? sz.set3USD : sz.singleUSD;
+      let shipUSD = dest === "malaysia" ? sz.shipMY : sz.shipIntl;
+      if (mockMode === "set3" && shipUSD > 0) shipUSD = Math.round(shipUSD * 1.6);
+
+      const summary = `${modeText} • ${sz.label} (${sz.dims}) • ${frame.name} • JKT→${destText}`;
+      recordOrder("Mockup Page", summary, framePriceUSD + shipUSD);
+
+      const custName = (document.getElementById("mockupCustomerName").value || "").trim();
+      const msg = [
+        "Hi Millie & Co! I'd like to order with this mockup:",
+        custName ? `• Name: ${custName}` : null,
+        `• Package: ${modeText}`,
+        `• Size: ${sz.label} (${sz.dims})`,
+        `• Frame Color: ${frame.name}`,
+        `• Est. Shipping (from Jakarta): ${destText} (${shipUSD === 0 ? "FREE" : fmt(shipUSD)})`,
+        `• Est. Total: ${fmt(framePriceUSD + shipUSD)}`
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${data.wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
 
     const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
@@ -1061,7 +1885,7 @@
       const textEl = document.getElementById("t-text");
 
       const n = nameEl.value.trim() || "Customer";
-      const img = imgEl.value.trim() || "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800";
+      const img = imgEl.value.trim() || data.tImg1;
       const star = starEl.value;
       const txt = textEl.value.trim() || "Cantik banget!";
 
@@ -1101,12 +1925,33 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function switchAdminTab(tab) {
+      document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".admin-section").forEach((s) => s.classList.toggle("active", s.id === "tab-" + tab));
+    }
+
+    function syncBgUrlInput() {
+      const preset = document.getElementById("a-bgPreset").value;
+      document.getElementById("a-bgImageUrl").disabled = preset !== "custom-url";
+    }
+
     function render() {
+      applyThemeStyles();
+      document.getElementById("topBarText").textContent = data.topBarText;
       document.getElementById("shopName").textContent = data.shopName;
+      document.getElementById("heroDesc").textContent = data.heroDesc;
+      document.getElementById("heroBadge").textContent = data.heroBadge;
       document.getElementById("banner").style.backgroundImage = `url('${data.banner}')`;
       document.getElementById("img1").src = data.img1;
       document.getElementById("img2").src = data.img2;
       document.getElementById("img3").src = data.img3;
+      document.getElementById("lbl1").textContent = data.lbl1;
+      document.getElementById("lbl2").textContent = data.lbl2;
+      document.getElementById("lbl3").textContent = data.lbl3;
+      document.getElementById("tImg1").src = data.tImg1;
+      document.getElementById("tImg2").src = data.tImg2;
+      document.getElementById("tImg3").src = data.tImg3;
+      document.getElementById("infoBox").innerHTML = data.infoBox;
       document.getElementById("waBtn").href = `https://wa.me/${data.wa}?text=${encodeURIComponent(data.waMsg)}`;
       document.getElementById("socIg").href = data.ig;
       document.getElementById("socTiktok").href = data.tiktok;
@@ -1118,7 +1963,10 @@
       });
       document.getElementById("bannerTitle").textContent = data.bannerTitle;
       document.getElementById("bannerSub").textContent = data.bannerSub;
-      document.getElementById("galleryTitle").textContent = "Our Samples";
+      document.getElementById("galleryTitle").textContent = data.galleryTitle;
+      document.getElementById("gallerySub").textContent = data.gallerySub;
+      updateMockup();
+      renderOrderRecap();
     }
 
     function setCur(c) {
@@ -1132,19 +1980,43 @@
       render();
     }
 
+    function closeAdmin() {
+      document.getElementById("adminPanel").style.display = "none";
+    }
+
     function openAdmin() {
       const pw = prompt("Masukkan password admin:");
       if (pw !== "millie123") {
         alert("Password salah!");
         return;
       }
+      document.getElementById("a-topBar").value = data.topBarText;
       document.getElementById("a-shopName").value = data.shopName;
+      document.getElementById("a-heroDesc").value = data.heroDesc;
+      document.getElementById("a-heroBadge").value = data.heroBadge;
       document.getElementById("a-bannerTitle").value = data.bannerTitle;
       document.getElementById("a-bannerSub").value = data.bannerSub;
+      document.getElementById("a-galleryTitle").value = data.galleryTitle;
+      document.getElementById("a-gallerySub").value = data.gallerySub;
+      document.getElementById("a-lbl1").value = data.lbl1;
+      document.getElementById("a-lbl2").value = data.lbl2;
+      document.getElementById("a-lbl3").value = data.lbl3;
+      document.getElementById("a-infoBox").value = data.infoBox.replace(/<br\s*\/?>/gi, "\n");
       document.getElementById("a-banner").value = data.banner;
       document.getElementById("a-img1").value = data.img1;
       document.getElementById("a-img2").value = data.img2;
       document.getElementById("a-img3").value = data.img3;
+      document.getElementById("a-tImg1").value = data.tImg1;
+      document.getElementById("a-tImg2").value = data.tImg2;
+      document.getElementById("a-tImg3").value = data.tImg3;
+      document.getElementById("a-fontDisplay").value = data.fontDisplay;
+      document.getElementById("a-fontSerif").value = data.fontSerif;
+      document.getElementById("a-fontBody").value = data.fontBody;
+      document.getElementById("a-bgColor").value = data.bgColor;
+      document.getElementById("a-surfaceColor").value = data.surfaceColor;
+      document.getElementById("a-bgPreset").value = data.bgPreset;
+      document.getElementById("a-bgImageUrl").value = data.bgImageUrl;
+      syncBgUrlInput();
       document.getElementById("a-wa").value = data.wa;
       document.getElementById("a-ig").value = data.ig;
       document.getElementById("a-tiktok").value = data.tiktok;
@@ -1152,17 +2024,38 @@
       document.getElementById("a-email").value = data.email;
       document.getElementById("a-waMsg").value = data.waMsg;
       document.getElementById("a-footer").value = data.footer.replace(/<br\s*\/?>/gi, "\n");
+
+      renderOrderRecap();
       document.getElementById("adminPanel").style.display = "block";
     }
 
     function saveAdmin() {
+      data.topBarText = document.getElementById("a-topBar").value || data.topBarText;
       data.shopName = document.getElementById("a-shopName").value || data.shopName;
+      data.heroDesc = document.getElementById("a-heroDesc").value || data.heroDesc;
+      data.heroBadge = document.getElementById("a-heroBadge").value || data.heroBadge;
       data.bannerTitle = document.getElementById("a-bannerTitle").value || data.bannerTitle;
       data.bannerSub = document.getElementById("a-bannerSub").value || data.bannerSub;
+      data.galleryTitle = document.getElementById("a-galleryTitle").value || data.galleryTitle;
+      data.gallerySub = document.getElementById("a-gallerySub").value || data.gallerySub;
+      data.lbl1 = document.getElementById("a-lbl1").value || data.lbl1;
+      data.lbl2 = document.getElementById("a-lbl2").value || data.lbl2;
+      data.lbl3 = document.getElementById("a-lbl3").value || data.lbl3;
+      data.infoBox = (document.getElementById("a-infoBox").value || data.infoBox).replace(/\n/g, "<br />");
       data.banner = document.getElementById("a-banner").value || data.banner;
       data.img1 = document.getElementById("a-img1").value || data.img1;
       data.img2 = document.getElementById("a-img2").value || data.img2;
       data.img3 = document.getElementById("a-img3").value || data.img3;
+      data.tImg1 = document.getElementById("a-tImg1").value || data.tImg1;
+      data.tImg2 = document.getElementById("a-tImg2").value || data.tImg2;
+      data.tImg3 = document.getElementById("a-tImg3").value || data.tImg3;
+      data.fontDisplay = document.getElementById("a-fontDisplay").value;
+      data.fontSerif = document.getElementById("a-fontSerif").value;
+      data.fontBody = document.getElementById("a-fontBody").value;
+      data.bgColor = document.getElementById("a-bgColor").value || data.bgColor;
+      data.surfaceColor = document.getElementById("a-surfaceColor").value || data.surfaceColor;
+      data.bgPreset = document.getElementById("a-bgPreset").value;
+      data.bgImageUrl = document.getElementById("a-bgImageUrl").value.trim();
       data.wa = document.getElementById("a-wa").value || data.wa;
       data.ig = document.getElementById("a-ig").value || data.ig;
       data.tiktok = document.getElementById("a-tiktok").value || data.tiktok;
@@ -1170,15 +2063,17 @@
       data.email = document.getElementById("a-email").value || data.email;
       data.waMsg = document.getElementById("a-waMsg").value || data.waMsg;
       data.footer = (document.getElementById("a-footer").value || data.footer).replace(/\n/g, "<br />");
-      localStorage.setItem("millieDataV2", JSON.stringify(data));
-      document.getElementById("adminPanel").style.display = "none";
+
+      localStorage.setItem("millieDataV3", JSON.stringify(data));
+      closeAdmin();
       render();
       alert("Berhasil disimpan! ✨");
     }
 
     function resetAdmin() {
-      if (confirm("Reset semua ke default?")) {
-        localStorage.removeItem("millieDataV2");
+      if (confirm("Reset semua pengaturan & rekap ke default?")) {
+        localStorage.removeItem("millieDataV3");
+        localStorage.removeItem("millieOrdersV1");
         location.reload();
       }
     }
