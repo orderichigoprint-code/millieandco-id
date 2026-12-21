@@ -36,6 +36,55 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 .subtitle{text-align:center;font-size:11px;color:#A88A62;letter-spacing:2px;margin-bottom:12px}
 .card{background:white;border:1.5px solid #E8D9C0;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 0 #F5EAD8}
 .card.best{border:2px solid #D9B98A;background:#FFFEF9;position:relative}
+  /* RENDA + PITA BUAT KOTAK PRICELIST */
+.card{
+  position:relative;
+  padding-top:32px !important;
+  border-top:none !important;
+  overflow:visible;
+}
+/* Renda atas - putih bergelombang kayak di foto */
+.card:before{
+  content:"";
+  position:absolute;
+  top:-16px; left:-2px; right:-2px;
+  height:28px;
+  background:
+    radial-gradient(circle at 14px 14px, #FFFFFF 13px, transparent 14px),
+    radial-gradient(circle at 14px 14px, #E8D9C0 15px, transparent 16px);
+  background-size:28px 28px;
+  background-repeat:repeat-x;
+  background-position:top center;
+}
+/* Lipatan renda bawahnya */
+.card:after{
+  content:"";
+  position:absolute;
+  top:10px; left:0; right:0;
+  height:14px;
+  background:repeating-linear-gradient(90deg, #FFFFFF 0 12px, #F5EAD8 12px 24px);
+  border-top:1.5px dashed #D9B98A;
+  border-bottom:1.5px solid #E8D9C0;
+  opacity:0.9;
+}
+/* Pita di tengah atas */
+.ribbon{
+  position:absolute;
+  top:-12px; left:50%;
+  transform:translateX(-50%);
+  background:#8B6F4E;
+  color:#FFF9EE;
+  font-size:10px; font-weight:700;
+  padding:6px 16px;
+  border-radius:20px;
+  letter-spacing:1px;
+  z-index:5;
+  box-shadow:0 3px 6px rgba(0,0,0,0.15);
+  white-space:nowrap;
+}
+.ribbon:before{content:"🎀 ";}
+.ribbon:after{content:" 🎀";}
+.card.best .ribbon{background:#D9B98A; color:#7A5C3D;}
 .best-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#8B6F4E;color:#FFF9EE;font-size:10px;font-weight:700;padding:6px 12px;border-radius:20px;white-space:nowrap}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #E8D9C0}
 .row:last-child{border-bottom:none}
@@ -91,12 +140,14 @@ body[dir="rtl"]{direction:rtl;text-align:right}
 </div>
 <div class="two-col">
 <div><div class="section-title" id="singleTitle">Single Frame</div><p class="subtitle">— FOR YOUR PRAYER ROOM —</p>
+<!-- SINGLE FRAME - ADA PITA + RENDA -->
 <div class="card">
+<div class="ribbon">SINGLE FRAME</div>
 <div class="row"><div class="name">Mini<small>15 x 15 cm</small></div><div class="price"><span class="p" data-usd="35">USD 35</span><small>+ Shipping</small></div></div>
 <div class="row"><div class="name">Small<small>20 x 20 cm</small></div><div class="price"><span class="p" data-usd="55">USD 55</span><small>+ Shipping</small></div></div>
 <div class="row"><div class="name">Medium<small>20 x 30 cm</small></div><div class="price"><span class="p" data-usd="105">USD 105</span><small>✨ FREE SHIPPING</small></div></div>
 <div class="row"><div class="name">Large<small>30 x 40 cm</small></div><div class="price"><span class="p" data-usd="151">USD 151</span><small>✨ FREE SHIPPING</small></div></div>
-</div></div>
+</div>
 <div><div class="section-title" id="setTitle">Set of 3pcs</div><p class="subtitle">— BEST SELLER FOR EID —</p>
 <div class="card best"><div class="best-tag" id="bestTag">✦ BEST SELLER FOR EID ✦</div>
 <div class="row"><div class="name">Set Mini<small>15 x 15 cm x 3</small></div><div class="price"><span class="p" data-usd="95">USD 95</span><small>+ Shipping</small></div></div>
