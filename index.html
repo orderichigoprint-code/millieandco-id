@@ -1,344 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Millie &amp; Co. — Felt Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link id="dynamicGoogleFonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FFF9EE;
-      --bg-image: none;
-      --surface: #FFFFFF;
-      --cream: #F5EAD8;
-      --cream-soft: #FFFEF9;
-      --ink: #7A5C3D;
-      --ink-warm: #8B6F4E;
-      --muted: #A88A62;
-      --border: #E8D9C0;
-      --gold-border: #D9B98A;
-      --sage: #6E8F52;
-      --star: #F2AE14;
-      --shadow: 0 10px 28px rgba(122, 92, 61, 0.07);
-      --radius-card: 18px;
-      --radius-pill: 999px;
-      --font-display: 'Great Vibes', cursive;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Quicksand', sans-serif;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg);
-      background-image: var(--bg-image);
-      background-size: cover;
-      background-attachment: fixed;
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    /* Top Decorative Bars */
-    .floral-top {
-      background: rgba(255, 249, 238, 0.92);
-      text-align: center;
-      padding: 7px 12px;
-      font-size: 13px;
-      letter-spacing: 7px;
-      color: var(--ink-warm);
-      border-bottom: 1.5px solid var(--cream);
-    }
-
-    .top-bar {
-      position: relative;
-      background: var(--cream);
-      text-align: center;
-      padding: 9px 14px;
-      font-size: 11px;
-      letter-spacing: 2.5px;
-      font-weight: 700;
-      color: var(--ink-warm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-    }
-
-    .cur-top {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: inline-flex;
-      gap: 4px;
-    }
-
-    .cur-top button {
-      border: 1px solid var(--gold-border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 11px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .cur-top button:hover {
-      border-color: var(--ink-warm);
-    }
-
-    .cur-top button.active {
-      background: var(--ink-warm);
-      color: var(--bg);
-      border-color: var(--ink-warm);
-    }
-
-    /* Banner */
-    .banner {
-      width: 100%;
-      height: 260px;
-      background: url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1600&q=80') center / cover no-repeat;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(122, 92, 61, 0.08) 25%, rgba(66, 46, 26, 0.68) 100%);
-    }
-
-    .banner-text {
-      position: relative;
-      z-index: 2;
-      color: #FFFFFF;
-      text-align: center;
-      padding: 22px 18px;
-      max-width: 720px;
-    }
-
-    .banner-text h2 {
-      font-family: var(--font-display);
-      font-size: 38px;
-      font-weight: 400;
-      line-height: 1.15;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .banner-text p {
-      font-size: 12px;
-      letter-spacing: 1px;
-      margin-top: 4px;
-      opacity: 0.96;
-    }
-
-    /* Hero Header */
-    .hero {
-      background: rgba(255, 249, 238, 0.88) url('https://i.ibb.co.com/Fb6bgk2c/header-lagi2.png') center / contain no-repeat;
-      text-align: center;
-      padding: 36px 16px 38px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-height: 240px;
-    }
-
-    .hero > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: 56px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      line-height: 1.05;
-      color: var(--ink);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-      cursor: pointer;
-    }
-
-    .hero-desc {
-      font-size: 12px;
-      line-height: 1.7;
-      color: var(--ink-warm);
-      letter-spacing: 2.2px;
-      font-weight: 700;
-      margin-top: 10px;
-      max-width: 92vw;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 249, 238, 0.94);
-      border: 1px solid var(--gold-border);
-      color: var(--ink);
-      padding: 8px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      margin-top: 14px;
-      box-shadow: 0 4px 12px rgba(122, 92, 61, 0.06);
-    }
-
-    /* Date & Visitor Bar */
-    .date-bar {
-      background: var(--surface);
-      border: 1.5px solid var(--gold-border);
-      border-radius: var(--radius-pill);
-      padding: 10px 18px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 13.5px;
-      margin: 14px auto 0;
-      max-width: 560px;
-      width: calc(100% - 32px);
-      box-shadow: var(--shadow);
-    }
-
-    .date-bar small {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* Sticky Navigation */
-    .nav-btns {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-start;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding: 12px 14px;
-      margin-top: 10px;
-      background: rgba(255, 249, 238, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px dashed var(--gold-border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      scrollbar-width: none;
-    }
-
-    .nav-btns::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-btns button {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      border: 1.5px solid var(--gold-border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 9px 16px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .nav-btns button:hover {
-      border-color: var(--ink-warm);
-      transform: translateY(-1px);
-    }
-
-    .nav-btns button.active {
-      background: var(--ink-warm);
-      color: var(--bg);
-      border-color: var(--ink-warm);
-    }
-
-    /* Lace Dividers */
-    .lace,
-    .lace-flip {
-      width: 100%;
-      height: 28px;
-      background: url('https://i.ibb.co.com/n8t3rVtK/laces-line3-cut.png') repeat-x center / auto 28px;
-      margin: 8px 0;
-    }
-
-    .lace-flip {
-      transform: rotate(180deg);
-    }
-
-    /* Pages & Container */
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .container {
-      padding: 16px;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      text-align: center;
-      font-family: var(--font-display);
-      font-size: 38px;
-      color: var(--ink);
-      margin: 10px 0 0;
-      font-weight: 400;
-      line-height: 1.15;
-    }
-
-    .subtitle {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 2px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    /* Samples Gallery */
-    .gallery {
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Millie &amp; Co. — Felt Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link id="dynamicGoogleFonts"
+href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,
+700;1,400;1,600&family=Great+Vibes&family=Quicksand:wght@500;600;700&family=Playfair+Displ
+ay:ital,wght@0,600;0,700;1,500&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+
+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+--bg: #FFF9EE;
+--bg-image: none;
+--surface: #FFFFFF;
+--cream: #F5EAD8;
+--cream-soft: #FFFEF9;
+--ink: #7A5C3D;
+--ink-warm: #8B6F4E;
+--muted: #A88A62;
+--border: #E8D9C0;
+--gold-border: #D9B98A;
+--navy: #1E3557;
+--french-blue: #DCE8F5;
+--french-blue-deep: #7B9EC4;
+--sage: #6E8F52;
+--star: #F2AE14;
+--shadow: 0 10px 28px rgba(30, 53, 87, 0.07);
+--radius-card: 18px;
+--radius-pill: 999px;
+--font-display: 'Great Vibes', cursive;
+--font-serif: 'Cormorant Garamond', Georgia, serif;
+--font-body: 'Quicksand', sans-serif;
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+html {
+scroll-behavior: smooth;
+}
+body {
+font-family: var(--font-body);
+background-color: var(--bg);
+background-image: var(--bg-image);
+background-size: cover;
+background-attachment: fixed;
+color: var(--ink);
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+}
+img {
+display: block;
+max-width: 100%;
+}
+/* Scallop & Stitches Frame Mixin */
+.scallop-stitch-frame {
+position: relative;
+background: var(--surface);
+border: 1.5px solid var(--french-blue-deep);
+border-radius: var(--radius-card);
+box-shadow: var(--shadow);
+}
+.scallop-stitch-frame::before {
+content: "";
+position: absolute;
+inset: 5px;
+border: 1.5px dashed rgba(30, 53, 87, 0.34);
+border-radius: calc(var(--radius-card) - 5px);
+pointer-events: none;
+z-index: 2;
+}
+.scallop-stitch-frame::after {
+content: "✿ ✿ ✿ ✿ ✿";
+position: absolute;
+top: -11px;
+left: 50%;
+transform: translateX(-50%);
+background: var(--french-blue);
+color: var(--navy);
+border: 1px solid var(--french-blue-deep);
+border-radius: var(--radius-pill);
+padding: 1px 10px;
+font-size: 9px;
+letter-spacing: 3px;
+line-height: 1.3;
+white-space: nowrap;
+z-index: 3;
+}
+/* Top Decorative Bars */
+.floral-top {
+background: linear-gradient(90deg, rgba(220, 232, 245, 0.55), rgba(255, 249, 238, 0.95),
+rgba(220, 232, 245, 0.55));
+text-align: center;
+padding: 7px 12px;
+font-size: 13px;
+letter-spacing: 7px;
+color: var(--navy);
+border-bottom: 1.5px solid var(--french-blue);
+}
+.top-bar {
+position: relative;
+background: linear-gradient(90deg, var(--french-blue), var(--cream), var(--french-blue));
+text-align: center;
+padding: 9px 14px;
+font-size: 11px;
+letter-spacing: 2.5px;
+font-weight: 700;
+color: var(--navy);
+display: flex;
+align-items: center;
+justify-content: center;
+min-height: 38px;
+border-bottom: 1px dashed rgba(30, 53, 87, 0.25);
+}
+.cur-top {
+position: absolute;
+right: 14px;
+top: 50%;
+transform: translateY(-50%);
+display: inline-flex;
+gap: 4px;
+}
+.cur-top button {
+border: 1px solid var(--french-blue-deep);
+background: var(--surface);
+color: var(--navy);
+padding: 4px 10px;
+border-radius: var(--radius-pill);
+font-weight: 700;
+font-size: 11px;
+cursor: pointer;
+transition: all 0.18s ease;
+}
+.cur-top button:hover {
+border-color: var(--navy);
+background: var(--french-blue);
+}
+.cur-top button.active {
+background: var(--navy);
+color: #FFFDF9;
+border-color: var(--navy);
+}
+/* Banner */
+.banner {
+width: 100%;
+height: 260px;
+background: url('https://images.unsplash.com/photo-1513519245088-
+0e12902e5a38?w=1600&q=80') center / cover no-repeat;
+position: relative;
+display: flex;
+align-items: flex-end;
+justify-content: center;
+}
+.banner::before {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(180deg, rgba(30, 53, 87, 0.12) 20%, rgba(22, 39, 66, 0.72) 100%);
+}
+.banner-text {
+position: relative;
+z-index: 2;
+color: #FFFFFF;
+text-align: center;
+padding: 22px 18px;
+max-width: 720px;
+}
+.banner-text h2 {
+font-family: var(--font-display);
+font-size: 38px;
+font-weight: 400;
+line-height: 1.15;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+.banner-text p {
+font-size: 12px;
+letter-spacing: 1px;
+margin-top: 4px;
+opacity: 0.96;
+color: var(--french-blue);
+font-weight: 600;
+}
+/* Hero Header + Animated Mini Sparkles */
+.hero {
+background:
+radial-gradient(circle at 18% 24%, rgba(220, 232, 245, 0.65), transparent 48%),
+radial-gradient(circle at 82% 72%, rgba(245, 234, 216, 0.75), transparent 52%),
+rgba(255, 249, 238, 0.92) url('https://i.ibb.co.com/Fb6bgk2c/header-lagi2.png') center /
+contain no-repeat;
+text-align: center;
+padding: 36px 16px 38px;
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+min-height: 240px;
+border-bottom: 1.5px dashed rgba(30, 53, 87, 0.25);
+}
+.hero > * {
+position: relative;
+z-index: 2;
+}
+.hero-sparkles {
+position: absolute;
+inset: 0;
+pointer-events: none;
+z-index: 3;
+}
+.mini-sparkle {
+position: absolute;
+font-size: 13px;
+line-height: 1;
+opacity: 0.25;
+animation: sparkleTwinkle 2.8s ease-in-out infinite;
+user-select: none;
+}
+.mini-sparkle.s1 { top: 18%; left: 14%; color: var(--navy); font-size: 12px; animation-delay: 0s; }
+.mini-sparkle.s2 { top: 24%; right: 16%; color: var(--french-blue-deep); font-size: 15px;
+animation-delay: 0.45s; }
+.mini-sparkle.s3 { bottom: 22%; left: 20%; color: var(--gold-border); font-size: 14px; animation
+-delay: 0.9s; }
+.mini-sparkle.s4 { top: 44%; left: 9%; color: var(--french-blue-deep); font-size: 11px;
+animation-delay: 1.35s; }
+.mini-sparkle.s5 { bottom: 26%; right: 13%; color: var(--navy); font-size: 13px; animation-delay:
+1.8s; }
+.mini-sparkle.s6 { top: 15%; left: 48%; color: var(--gold-border); font-size: 11px; animationdelay: 2.2s; }
+@keyframes sparkleTwinkle {
+0%, 100% {
+opacity: 0.2;
+transform: scale(0.75) rotate(0deg);
+}
+50% {
+opacity: 1;
+transform: scale(1.25) rotate(18deg);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.mini-sparkle {
+animation: none;
+opacity: 0.75;
+}
+}
+.hero h1 {
+font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+font-style: italic;
+font-weight: 700;
+font-size: 58px;
+letter-spacing: 1.4px;
+line-height: 1.05;
+color: var(--navy);
+text-shadow: 0 2px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(123, 158, 196, 0.35);
+cursor: pointer;
+}
+.hero-desc {
+font-size: 12px;
+line-height: 1.7;
+color: var(--navy);
+letter-spacing: 2.2px;
+font-weight: 700;
+margin-top: 10px;
+max-width: 92vw;
+}
+.badge {
+display: inline-block;
+background: rgba(220, 232, 245, 0.78);
+border: 1px solid var(--french-blue-deep);
+color: var(--navy);
+padding: 8px 18px;
+border-radius: var(--radius-pill);
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.4px;
+margin-top: 14px;
+box-shadow: 0 4px 12px rgba(30, 53, 87, 0.08);
+}
+/* Date & Visitor Bar */
+.date-bar {
+background: var(--surface);
+border: 1.5px solid var(--french-blue-deep);
+border-radius: var(--radius-pill);
+padding: 10px 18px;
+text-align: center;
+font-weight: 700;
+font-size: 13.5px;
+color: var(--navy);
+margin: 14px auto 0;
+max-width: 560px;
+width: calc(100% - 32px);
+box-shadow: var(--shadow);
+}
+.date-bar small {
+display: block;
+font-size: 11px;
+color: var(--muted);
+font-weight: 600;
+margin-top: 2px;
+}
+/* Sticky Navigation */
+.nav-btns {
+display: flex;
+gap: 8px;
+justify-content: flex-start;
+flex-wrap: nowrap;
+overflow-x: auto;
+padding: 12px 14px;
+margin-top: 10px;
+background: rgba(255, 249, 238, 0.95);
+backdrop-filter: blur(8px);
+border-bottom: 1px dashed var(--french-blue-deep);
+position: sticky;
+top: 0;
+z-index: 100;
+scrollbar-width: none;
+}
+.nav-btns::-webkit-scrollbar {
+display: none;
+}
+.nav-btns button {
+flex: 0 0 auto;
+white-space: nowrap;
+border: 1.5px solid var(--french-blue-deep);
+background: var(--surface);
+color: var(--navy);
+padding: 9px 16px;
+border-radius: var(--radius-pill);
+font-weight: 700;
+font-size: 12px;
+cursor: pointer;
+transition: all 0.18s ease;
+}
+.nav-btns button:hover {
+border-color: var(--navy);
+background: var(--french-blue);
+transform: translateY(-1px);
+}
+.nav-btns button.active {
+background: var(--navy);
+color: #FFFDF9;
+border-color: var(--navy);
+}
+/* Lace Dividers */
+.lace,
+.lace-flip {
+width: 100%;
+height: 28px;
+background: url('https://i.ibb.co.com/n8t3rVtK/laces-line3-cut.png') repeat-x center / auto
+28px;
+margin: 8px 0;
+}
+.lace-flip {
+transform: rotate(180deg);
+}
+/* Pages & Container */
+.page {
+display: none;
+}
+.page.active {
+display: block;
+}
+.container {
+padding: 16px;
+max-width: 520px;
+margin: 0 auto;
+}
+.section-title {
+text-align: center;
+font-family: var(--font-display);
+font-size: 38px;
+color: var(--navy);
+margin: 10px 0 0;
+font-weight: 400;
+line-height: 1.15;
+}
+.subtitle {
+text-align: center;
+font-size: 11px;
+color: var(--muted);
+letter-spacing: 2px;
+font-weight: 700;
+margin-bottom: 18px;
+}
+/* Samples Gallery */
+.gallery {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 16px;
       margin: 14px 0 6px;
     }
 
     .gallery-item {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 6px;
-      box-shadow: var(--shadow);
+      padding: 12px 9px 9px;
       transition: transform 0.2s ease;
     }
 
@@ -351,47 +408,45 @@
       height: 135px;
       object-fit: cover;
       border-radius: 12px;
+      border: 1px dashed rgba(30, 53, 87, 0.35);
     }
 
     .gallery p {
       text-align: center;
       font-size: 12px;
-      padding: 7px 4px 2px;
+      padding: 8px 4px 2px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--navy);
     }
 
     /* Pricelist Cards */
     .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 16px 20px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 22px;
     }
 
     .card.best {
-      border: 2px solid var(--gold-border);
-      background: var(--cream-soft);
+      border: 2px solid var(--navy);
+      background: linear-gradient(180deg, #FFFDF9 0%, rgba(220, 232, 245, 0.26) 100%);
       position: relative;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .best-tag {
       position: absolute;
-      top: -13px;
+      top: -15px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--ink-warm);
-      color: var(--bg);
+      background: var(--navy);
+      color: #FFFDF9;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 1px;
       padding: 5px 14px;
       border-radius: var(--radius-pill);
       white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(122, 92, 61, 0.18);
+      box-shadow: 0 4px 10px rgba(30, 53, 87, 0.22);
+      z-index: 4;
     }
 
     .row {
@@ -399,7 +454,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 13px 0;
-      border-bottom: 1px dashed var(--border);
+      border-bottom: 1px dashed rgba(30, 53, 87, 0.22);
       gap: 12px;
     }
 
@@ -410,13 +465,13 @@
     .name {
       font-weight: 700;
       font-size: 14.5px;
-      color: var(--ink);
+      color: var(--navy);
     }
 
     .name small {
       display: block;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--ink-warm);
       font-size: 12px;
       margin-top: 1px;
     }
@@ -425,7 +480,7 @@
       font-weight: 700;
       font-size: 16.5px;
       text-align: right;
-      color: var(--ink);
+      color: var(--navy);
       white-space: nowrap;
     }
 
@@ -439,12 +494,13 @@
 
     .info {
       background: var(--cream);
-      border: 1.5px dashed var(--gold-border);
+      border: 1.5px dashed var(--french-blue-deep);
       border-radius: var(--radius-card);
       padding: 18px;
       text-align: center;
       font-size: 13px;
       line-height: 1.75;
+      color: var(--navy);
       margin-top: 8px;
       box-shadow: var(--shadow);
     }
@@ -453,22 +509,18 @@
     .mockup-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 20px;
     }
 
     .mockup-preview-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      padding: 20px 18px 18px;
       text-align: center;
     }
 
     .mockup-stage {
-      background: radial-gradient(circle at top, #FFFDF9 0%, var(--cream) 100%);
-      border: 1px dashed var(--gold-border);
-      border-radius: 16px;
+      background: radial-gradient(circle at top, #FFFDF9 0%, var(--french-blue) 125%);
+      border: 1.5px dashed rgba(30, 53, 87, 0.35);
+      border-radius: 14px;
       padding: 24px 14px;
       min-height: 290px;
       display: flex;
@@ -491,7 +543,7 @@
       border-radius: 10px;
       padding: 8px;
       background: #FFFDF9;
-      box-shadow: 0 12px 24px rgba(23, 39, 66, 0.16), inset 0 0 0 1px rgba(217, 185, 138, 0.45);
+      box-shadow: 0 12px 24px rgba(30, 53, 87, 0.16), inset 0 0 0 1px rgba(123, 158, 196, 0.5);
       transition: all 0.25s ease;
     }
 
@@ -499,14 +551,14 @@
       width: 100%;
       height: 100%;
       border-radius: 6px;
-      border: 1px dashed rgba(122, 92, 61, 0.45);
+      border: 1.5px dashed rgba(30, 53, 87, 0.45);
       background:
         repeating-linear-gradient(
           90deg,
-          rgba(110, 144, 181, 0.16) 0px,
-          rgba(110, 144, 181, 0.16) 12px,
-          rgba(255, 249, 238, 0.92) 12px,
-          rgba(255, 249, 238, 0.92) 24px
+          rgba(123, 158, 196, 0.2) 0px,
+          rgba(123, 158, 196, 0.2) 12px,
+          rgba(255, 249, 238, 0.94) 12px,
+          rgba(255, 249, 238, 0.94) 24px
         );
       display: flex;
       flex-direction: column;
@@ -521,7 +573,7 @@
       height: 56px;
       object-fit: cover;
       border-radius: 50%;
-      border: 2px solid #D9B98A;
+      border: 2px solid var(--navy);
       margin-bottom: 5px;
     }
 
@@ -529,7 +581,7 @@
       font-family: var(--font-serif);
       font-weight: 700;
       font-size: 13px;
-      color: #172742;
+      color: var(--navy);
       line-height: 1.1;
     }
 
@@ -544,7 +596,7 @@
       margin-top: 12px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--navy);
     }
 
     .mockup-caption-bar small {
@@ -567,7 +619,7 @@
       display: block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--navy);
       margin-bottom: 6px;
     }
 
@@ -578,9 +630,9 @@
     }
 
     .pill-opt {
-      border: 1.5px solid var(--gold-border);
+      border: 1.5px solid var(--french-blue-deep);
       background: var(--bg);
-      color: var(--ink);
+      color: var(--navy);
       padding: 7px 12px;
       border-radius: var(--radius-pill);
       font-size: 11.5px;
@@ -591,22 +643,41 @@
 
     .pill-opt.active,
     .pill-opt:hover {
-      background: var(--ink-warm);
-      color: var(--bg);
-      border-color: var(--ink-warm);
+      background: var(--navy);
+      color: #FFFDF9;
+      border-color: var(--navy);
     }
 
     .mockup-select,
     .mockup-input {
       width: 100%;
       padding: 9px 12px;
-      border: 1px solid var(--gold-border);
+      border: 1px solid var(--french-blue-deep);
       border-radius: 12px;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--navy);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
+    }
+
+    .postal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .postal-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--french-blue);
+      color: var(--navy);
+      border: 1px solid var(--french-blue-deep);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
     }
 
     .custom-color-row {
@@ -623,7 +694,7 @@
     .custom-color-row input[type="color"] {
       width: 44px;
       height: 36px;
-      border: 1px solid var(--gold-border);
+      border: 1px solid var(--french-blue-deep);
       border-radius: 8px;
       background: var(--surface);
       cursor: pointer;
@@ -631,12 +702,13 @@
     }
 
     .shipping-box {
-      background: var(--cream);
-      border: 1.5px dashed var(--gold-border);
+      background: linear-gradient(180deg, var(--french-blue) 0%, var(--cream) 100%);
+      border: 1.5px dashed var(--navy);
       border-radius: 14px;
       padding: 13px 14px;
       margin-top: 12px;
       font-size: 12.5px;
+      color: var(--navy);
     }
 
     .shipping-line {
@@ -648,16 +720,16 @@
     }
 
     .shipping-line.total {
-      border-top: 1px dashed var(--gold-border);
+      border-top: 1px dashed rgba(30, 53, 87, 0.35);
       margin-top: 6px;
       padding-top: 8px;
       font-size: 14px;
-      color: var(--ink);
+      color: var(--navy);
     }
 
     .shipping-note {
       font-size: 11px;
-      color: var(--muted);
+      color: var(--ink-warm);
       font-weight: 600;
       margin-top: 6px;
       line-height: 1.55;
@@ -667,17 +739,13 @@
     .testi-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 12px;
+      gap: 18px;
+      margin-top: 14px;
     }
 
     .testi-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 14px;
+      padding: 18px 16px 16px;
       text-align: left;
-      box-shadow: var(--shadow);
     }
 
     .testi-card img {
@@ -685,6 +753,7 @@
       height: 185px;
       object-fit: cover;
       border-radius: 12px;
+      border: 1px dashed rgba(30, 53, 87, 0.35);
     }
 
     .testi-card .stars {
@@ -697,7 +766,7 @@
     .testi-card b {
       display: block;
       font-size: 14px;
-      color: var(--ink);
+      color: var(--navy);
       margin-bottom: 4px;
     }
 
@@ -708,17 +777,17 @@
 
     .testi-form {
       background: var(--cream);
-      border: 1.5px dashed var(--gold-border);
+      border: 1.5px dashed var(--french-blue-deep);
       border-radius: var(--radius-card);
       padding: 18px;
-      margin-top: 20px;
+      margin-top: 22px;
       text-align: left;
       box-shadow: var(--shadow);
     }
 
     .testi-form b {
       font-size: 14px;
-      color: var(--ink);
+      color: var(--navy);
     }
 
     .testi-form small {
@@ -733,10 +802,10 @@
       width: 100%;
       padding: 10px 12px;
       margin: 6px 0;
-      border: 1px solid var(--gold-border);
+      border: 1px solid var(--french-blue-deep);
       border-radius: 12px;
       background: var(--surface);
-      color: var(--ink);
+      color: var(--navy);
       font-family: inherit;
       font-size: 13px;
     }
@@ -744,16 +813,16 @@
     .testi-form input:focus,
     .testi-form textarea:focus,
     .testi-form select:focus {
-      outline: 2px solid rgba(139, 111, 78, 0.28);
-      border-color: var(--ink-warm);
+      outline: 2px solid rgba(30, 53, 87, 0.24);
+      border-color: var(--navy);
     }
 
     .testi-form button {
       width: 100%;
       padding: 12px;
       margin-top: 6px;
-      background: var(--ink-warm);
-      color: var(--bg);
+      background: var(--navy);
+      color: #FFFDF9;
       border: none;
       border-radius: var(--radius-pill);
       font-weight: 700;
@@ -763,14 +832,14 @@
     }
 
     .testi-form button:hover {
-      background: var(--ink);
+      background: #13233B;
     }
 
     /* Order & Socials */
     .btn {
       display: block;
-      background: var(--ink-warm);
-      color: var(--bg);
+      background: var(--navy);
+      color: #FFFDF9;
       text-align: center;
       padding: 14px 20px;
       border-radius: var(--radius-pill);
@@ -779,14 +848,14 @@
       font-size: 14.5px;
       margin: 14px auto 10px;
       max-width: 420px;
-      box-shadow: 0 8px 20px rgba(122, 92, 61, 0.2);
+      box-shadow: 0 8px 20px rgba(30, 53, 87, 0.22);
       transition: transform 0.18s ease, background 0.18s ease;
       border: none;
       cursor: pointer;
     }
 
     .btn:hover {
-      background: var(--ink);
+      background: #13233B;
       transform: translateY(-1px);
     }
 
@@ -800,8 +869,8 @@
 
     .socials a {
       background: var(--surface);
-      border: 1.5px solid var(--gold-border);
-      color: var(--ink);
+      border: 1.5px solid var(--french-blue-deep);
+      color: var(--navy);
       text-decoration: none;
       padding: 9px 16px;
       border-radius: var(--radius-pill);
@@ -812,11 +881,10 @@
     }
 
     .socials a:hover {
-      background: var(--cream);
-      border-color: var(--ink-warm);
+      background: var(--french-blue);
+      border-color: var(--navy);
     }
-
-    /* Footer */
+  /* Footer */
     .footer {
       text-align: center;
       font-size: 11.5px;
@@ -830,7 +898,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(45, 33, 20, 0.65);
+      background: rgba(20, 34, 56, 0.68);
       backdrop-filter: blur(4px);
       z-index: 200;
       padding: 14px;
@@ -839,7 +907,7 @@
 
     .admin-box {
       background: var(--surface);
-      border: 2px solid var(--gold-border);
+      border: 2px solid var(--navy);
       border-radius: 22px;
       padding: 20px;
       max-width: 560px;
@@ -857,13 +925,13 @@
 
     .admin-box h3 {
       font-size: 18px;
-      color: var(--ink);
+      color: var(--navy);
     }
 
     .admin-close-x {
-      border: 1px solid var(--gold-border);
-      background: var(--cream);
-      color: var(--ink);
+      border: 1px solid var(--french-blue-deep);
+      background: var(--french-blue);
+      color: var(--navy);
       border-radius: var(--radius-pill);
       padding: 5px 12px;
       font-size: 11.5px;
@@ -877,13 +945,13 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px dashed var(--gold-border);
+      border-bottom: 1px dashed var(--french-blue-deep);
     }
 
     .admin-tab-btn {
-      border: 1px solid var(--gold-border);
+      border: 1px solid var(--french-blue-deep);
       background: var(--bg);
-      color: var(--ink);
+      color: var(--navy);
       padding: 6px 11px;
       border-radius: var(--radius-pill);
       font-size: 11.5px;
@@ -892,9 +960,9 @@
     }
 
     .admin-tab-btn.active {
-      background: var(--ink-warm);
-      color: var(--bg);
-      border-color: var(--ink-warm);
+      background: var(--navy);
+      color: #FFFDF9;
+      border-color: var(--navy);
     }
 
     .admin-section {
@@ -909,7 +977,7 @@
       display: block;
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--ink-warm);
+      color: var(--navy);
       margin-top: 8px;
     }
 
@@ -919,10 +987,10 @@
       width: 100%;
       padding: 9px 12px;
       margin: 4px 0 2px;
-      border: 1px solid var(--gold-border);
+      border: 1px solid var(--french-blue-deep);
       border-radius: 10px;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--navy);
       font-family: inherit;
       font-size: 13px;
     }
@@ -935,8 +1003,8 @@
     }
 
     .rekap-stat {
-      background: var(--cream);
-      border: 1px solid var(--gold-border);
+      background: var(--french-blue);
+      border: 1px solid var(--french-blue-deep);
       border-radius: 12px;
       padding: 10px 12px;
     }
@@ -944,13 +1012,13 @@
     .rekap-stat small {
       display: block;
       font-size: 10.5px;
-      color: var(--muted);
+      color: var(--ink-warm);
       font-weight: 700;
     }
 
     .rekap-stat strong {
       font-size: 15px;
-      color: var(--ink);
+      color: var(--navy);
     }
 
     .rekap-list {
@@ -974,7 +1042,7 @@
       justify-content: space-between;
       gap: 8px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--navy);
     }
 
     .rekap-item-meta {
@@ -985,7 +1053,7 @@
 
     .rekap-inline-form {
       background: var(--cream);
-      border: 1px dashed var(--gold-border);
+      border: 1px dashed var(--french-blue-deep);
       border-radius: 14px;
       padding: 12px;
       margin-top: 10px;
@@ -1013,7 +1081,7 @@
       gap: 8px;
       margin-top: 16px;
       padding-top: 12px;
-      border-top: 1px dashed var(--gold-border);
+      border-top: 1px dashed var(--french-blue-deep);
     }
 
     .admin-box .main-btn {
@@ -1092,7 +1160,7 @@
       }
 
       .hero h1 {
-        font-size: 60px;
+        font-size: 62px;
       }
 
       .hero-desc {
@@ -1126,7 +1194,7 @@
       }
 
       .gallery {
-        gap: 18px;
+        gap: 20px;
       }
 
       .gallery img {
@@ -1143,7 +1211,7 @@
 
       .testi-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
+        gap: 20px;
       }
     }
   </style>
@@ -1168,6 +1236,14 @@
   </div>
 
   <header class="hero" id="heroSection">
+    <div class="hero-sparkles" aria-hidden="true">
+      <span class="mini-sparkle s1">✦</span>
+      <span class="mini-sparkle s2">✧</span>
+      <span class="mini-sparkle s3">✦</span>
+      <span class="mini-sparkle s4">✧</span>
+      <span class="mini-sparkle s5">✦</span>
+      <span class="mini-sparkle s6">✧</span>
+    </div>
     <h1 id="shopName" title="Tap 5 times to open Admin">Millie &amp; Co.</h1>
     <div class="hero-desc" id="heroDesc">CUSTOM FELT SHADOWBOX DIORAMA &amp; CALLIGRAPHY</div>
     <div><span class="badge" id="heroBadge">Handmade With Love • 7–14 Days</span></div>
@@ -1194,15 +1270,15 @@
       <div class="section-title" id="galleryTitle">Our Samples</div>
       <p class="subtitle" id="gallerySub">🌼 THE SKY SINGING FOR HER BEAUTY 🌼</p>
       <div class="gallery">
-        <div class="gallery-item">
+        <div class="gallery-item scallop-stitch-frame">
           <img id="img1" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80" alt="Sample 1" />
           <p id="lbl1">Allah</p>
         </div>
-        <div class="gallery-item">
+        <div class="gallery-item scallop-stitch-frame">
           <img id="img2" src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80" alt="Sample 2" />
           <p id="lbl2">Ka'bah</p>
         </div>
-        <div class="gallery-item">
+        <div class="gallery-item scallop-stitch-frame">
           <img id="img3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&q=80" alt="Sample 3" />
           <p id="lbl3">Muhammad</p>
         </div>
@@ -1217,7 +1293,7 @@
         <div>
           <div class="section-title" id="singleTitle">Single Frame</div>
           <p class="subtitle" id="singleSub">— FOR YOUR PRAYER ROOM —</p>
-          <div class="card">
+          <div class="card scallop-stitch-frame">
             <div class="row">
               <div class="name">Mini<small>15 x 15 cm</small></div>
               <div class="price"><span class="p" data-usd="35">USD 35</span><small>+ Shipping</small></div>
@@ -1240,7 +1316,7 @@
         <div>
           <div class="section-title" id="setTitle">Set of 3pcs</div>
           <p class="subtitle" id="setSub">— BEST SELLER FOR EID —</p>
-          <div class="card best">
+          <div class="card best scallop-stitch-frame">
             <div class="best-tag" id="bestTag">✦ BEST SELLER FOR EID ✦</div>
             <div class="row">
               <div class="name">Set Mini<small>15 x 15 cm x 3</small></div>
@@ -1276,10 +1352,10 @@
   <div id="page-mockup" class="page">
     <div class="container">
       <div class="section-title" id="mockupTitle">Shadowbox Mockup</div>
-      <p class="subtitle" id="mockupSub">— PREVIEW FRAME SIZE, COLOR &amp; SHIPPING FROM JAKARTA —</p>
+      <p class="subtitle" id="mockupSub">— PREVIEW FRAME SIZE, COLOR &amp; POSTAL SHIPPING FROM JAKARTA —</p>
 
       <div class="mockup-layout">
-        <div class="mockup-preview-card">
+        <div class="mockup-preview-card scallop-stitch-frame">
           <div class="mockup-stage">
             <div class="mockup-frames-row" id="mockupFramesRow"></div>
           </div>
@@ -1289,7 +1365,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card scallop-stitch-frame">
           <div class="control-group">
             <span class="control-label">1. Package Mode</span>
             <div class="pill-options" id="modeOptions">
@@ -1317,21 +1393,32 @@
               <button type="button" class="pill-opt" data-color="custom" onclick="setMockupColor('custom')">Custom</button>
             </div>
             <div class="custom-color-row" id="customColorRow">
-              <input type="color" id="customHexInput" value="#6E90B5" aria-label="Pick custom frame color" onchange="updateMockup()" />
-              <input type="text" id="customColorNote" class="mockup-input" placeholder="Custom color note (e.g., French Blue / Champagne)" oninput="updateMockup()" />
+              <input type="color" id="customHexInput" value="#7B9EC4" aria-label="Pick custom frame color" onchange="updateMockup()" />
+              <input type="text" id="customColorNote" class="mockup-input" placeholder="Custom color note (e.g., French Blue / Navy)" oninput="updateMockup()" />
             </div>
           </div>
 
           <div class="control-group">
-            <label class="control-label" for="shippingDest">4. Estimated Shipping (From Jakarta, Indonesia)</label>
-            <select id="shippingDest" class="mockup-select" onchange="updateMockup()">
-              <option value="malaysia" selected>Malaysia (Air Express from Jakarta)</option>
-              <option value="international">International / Worldwide (Air Courier from Jakarta)</option>
-            </select>
+            <span class="control-label">4. Shipping Destination &amp; Postal Code (From Jakarta, Indonesia)</span>
+            <div class="postal-grid">
+              <select id="shippingRegion" class="mockup-select" onchange="updateMockup()">
+                <option value="malaysia" selected>Malaysia (All States &amp; Cities)</option>
+                <option value="international">International / Worldwide</option>
+              </select>
+              <input
+                type="text"
+                id="postalCodeInput"
+                class="mockup-input"
+                placeholder="Postal / ZIP code (e.g. 50450 or 12345)"
+                maxlength="14"
+                oninput="updateMockup()"
+              />
+            </div>
+            <div class="postal-badge" id="postalZoneBadge">Zone: Malaysia • Enter postcode for city/state match</div>
           </div>
 
           <div class="control-group">
-            <label class="control-label" for="mockupCustomerName">Customer Name (Optional for Order Recap)</label>
+            <label class="control-label" for="mockupCustomerName">5. Customer Name (Optional for Order Recap)</label>
             <input type="text" id="mockupCustomerName" class="mockup-input" placeholder="Your name for order recap" />
           </div>
 
@@ -1341,7 +1428,7 @@
               <span id="mockFramePrice">USD 55</span>
             </div>
             <div class="shipping-line">
-              <span>Est. Shipping (JKT → <span id="mockDestLabel">Malaysia</span>)</span>
+              <span>Est. Shipping (<span id="mockDestLabel">Malaysia</span>)</span>
               <span id="mockShipPrice">USD 12</span>
             </div>
             <div class="shipping-line total">
@@ -1349,7 +1436,7 @@
               <span id="mockTotalPrice">USD 67</span>
             </div>
             <div class="shipping-note" id="shippingNote">
-              Estimate from Jakarta, Indonesia (includes protective packaging). Medium &amp; Large qualify for free shipping promo.
+              Estimated from Jakarta, Indonesia by postal code (includes protective packaging). Medium &amp; Large qualify for free shipping promo.
             </div>
           </div>
 
@@ -1368,19 +1455,19 @@
       <p class="subtitle" id="testiSub">— WHAT THEY SAY ABOUT MILLIE &amp; CO. —</p>
 
       <div class="testi-grid" id="testiGrid">
-        <div class="testi-card">
+        <div class="testi-card scallop-stitch-frame">
           <img id="tImg1" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800" alt="Aisyah review photo" />
           <div class="stars">★★★★★</div>
           <b>Aisyah • Malaysia 🇲🇾</b>
           <p>MasyaAllah cantik banget! Kotaknya mewah, feltnya rapi! Buat hadiah Eid ke mama, mama nangis! 🥹💙</p>
         </div>
-        <div class="testi-card">
+        <div class="testi-card scallop-stitch-frame">
           <img id="tImg2" src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800" alt="Fatima review photo" />
           <div class="stars">★★★★★</div>
           <b>Fatima • UAE 🇦🇪</b>
           <p>Quality is amazing! The Ka'bah detail is so tiny &amp; perfect. Shipping fast to Dubai!</p>
         </div>
-        <div class="testi-card">
+        <div class="testi-card scallop-stitch-frame">
           <img id="tImg3" src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800" alt="Sarah review photo" />
           <div class="stars">★★★★★</div>
           <b>Sarah • Indonesia 🇮🇩</b>
@@ -1457,19 +1544,19 @@
         <div class="rekap-list" id="rekapList"></div>
 
         <div class="admin-mini-btns">
-          <button type="button" style="background:var(--cream);color:var(--ink);border:1px solid var(--gold-border);" onclick="copyOrdersCSV()">📋 Copy CSV</button>
+          <button type="button" style="background:var(--french-blue);color:var(--navy);border:1px solid var(--french-blue-deep);" onclick="copyOrdersCSV()">📋 Copy CSV</button>
           <button type="button" style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;" onclick="clearOrders()">🗑️ Hapus Rekap</button>
         </div>
 
         <div class="rekap-inline-form">
-          <b style="font-size:12.5px;">+ Tambah Manual ke Rekap</b>
+          <b style="font-size:12.5px;color:var(--navy);">+ Tambah Manual ke Rekap</b>
           <label for="m-cust">Nama Customer</label>
           <input id="m-cust" placeholder="Contoh: Aisyah (KL)" />
           <label for="m-item">Detail Frame / Warna / Tujuan</label>
           <input id="m-item" placeholder="Contoh: Set Small • Natural Wood • Malaysia" />
           <label for="m-usd">Estimasi Nilai (USD)</label>
           <input id="m-usd" type="number" min="0" step="1" placeholder="Contoh: 149" />
-          <button type="button" class="main-btn" style="background:var(--ink-warm);color:#fff;margin-top:8px;" onclick="addManualOrder()">+ Simpan ke Rekap</button>
+          <button type="button" class="main-btn" style="background:var(--navy);color:#fff;margin-top:8px;" onclick="addManualOrder()">+ Simpan ke Rekap</button>
         </div>
       </div>
 
@@ -1579,8 +1666,8 @@
       </div>
 
       <div class="admin-actions">
-        <button type="button" class="main-btn" style="background:#8B6F4E;color:#fff" onclick="saveAdmin()">💾 Save Changes</button>
-        <button type="button" class="main-btn" style="background:#F5EAD8;color:#7A5C3D" onclick="closeAdmin()">Tutup</button>
+        <button type="button" class="main-btn" style="background:var(--navy);color:#fff" onclick="saveAdmin()">💾 Save Changes</button>
+        <button type="button" class="main-btn" style="background:var(--french-blue);color:var(--navy)" onclick="closeAdmin()">Tutup</button>
         <button type="button" class="main-btn" style="background:#eee;color:#555" onclick="resetAdmin()">🔄 Reset All</button>
       </div>
     </div>
@@ -1629,10 +1716,10 @@
     const rates = { USD: 1, MYR: 4.22, AED: 3.67 };
 
     const mockupSizes = {
-      mini: { label: "Mini", dims: "15 x 15 cm", singleUSD: 35, set3USD: 95, w: 112, h: 112, shipMY: 10, shipIntl: 18 },
-      small: { label: "Small", dims: "20 x 20 cm", singleUSD: 55, set3USD: 149, w: 136, h: 136, shipMY: 12, shipIntl: 22 },
-      medium: { label: "Medium", dims: "20 x 30 cm", singleUSD: 105, set3USD: 245, w: 132, h: 176, shipMY: 0, shipIntl: 0 },
-      large: { label: "Large", dims: "30 x 40 cm", singleUSD: 151, set3USD: 354, w: 156, h: 196, shipMY: 0, shipIntl: 0 }
+      mini: { label: "Mini", dims: "15 x 15 cm", singleUSD: 35, set3USD: 95, w: 112, h: 112, baseMY: 10, baseIntl: 18 },
+      small: { label: "Small", dims: "20 x 20 cm", singleUSD: 55, set3USD: 149, w: 136, h: 136, baseMY: 12, baseIntl: 22 },
+      medium: { label: "Medium", dims: "20 x 30 cm", singleUSD: 105, set3USD: 245, w: 132, h: 176, baseMY: 0, baseIntl: 0 },
+      large: { label: "Large", dims: "30 x 40 cm", singleUSD: 151, set3USD: 354, w: 156, h: 196, baseMY: 0, baseIntl: 0 }
     };
 
     let mockMode = "single";
@@ -1648,10 +1735,10 @@
 
     function getBackgroundCSS() {
       if (data.bgPreset === "coquette-stripes") {
-        return "repeating-linear-gradient(90deg, rgba(110, 144, 181, 0.14) 0px, rgba(110, 144, 181, 0.14) 28px, rgba(255, 249, 238, 0.88) 28px, rgba(255, 249, 238, 0.88) 56px)";
+        return "repeating-linear-gradient(90deg, rgba(123, 158, 196, 0.16) 0px, rgba(123, 158, 196, 0.16) 28px, rgba(255, 249, 238, 0.9) 28px, rgba(255, 249, 238, 0.9) 56px)";
       }
       if (data.bgPreset === "polka-cream") {
-        return "radial-gradient(rgba(217, 185, 138, 0.34) 1.5px, transparent 1.5px)";
+        return "radial-gradient(rgba(123, 158, 196, 0.34) 1.5px, transparent 1.5px)";
       }
       if (data.bgPreset === "custom-url" && data.bgImageUrl.trim()) {
         return `url('${data.bgImageUrl.trim()}')`;
@@ -1675,6 +1762,176 @@
       } else {
         document.body.style.backgroundSize = "auto";
       }
+    }
+
+    // Postal Code Shipping Estimator (All Malaysia States/Cities + International)
+    function evaluateShippingByPostal(region, rawPostal, sizeKey, modeKey) {
+      const sz = mockupSizes[sizeKey];
+      const cleaned = (rawPostal || "").trim().toUpperCase();
+
+      if (sz.baseMY === 0 && sz.baseIntl === 0) {
+        return {
+          zoneLabel: cleaned ? `${region === "malaysia" ? "MY" : "INTL"} • Postcode ${cleaned}` : (region === "malaysia" ? "Malaysia (All Cities)" : "International"),
+          shortDest: cleaned ? `${region === "malaysia" ? "MY" : "Intl"} ${cleaned}` : (region === "malaysia" ? "Malaysia" : "International"),
+          shipUSD: 0,
+          isFreePromo: true
+        };
+      }
+
+      if (region === "malaysia") {
+        const digits = cleaned.replace(/\D/g, "");
+        const p2 = digits.slice(0, 2);
+        let stateCity = "Malaysia (All States & Cities)";
+        let surcharge = 0;
+
+        const mapMY = {
+          "01": { name: "Perlis (Kangar / Arau)", add: 2 },
+          "02": { name: "Kedah (Alor Setar / Langkawi)", add: 2 },
+          "05": { name: "Kedah (Alor Setar / Sungai Petani)", add: 2 },
+          "06": { name: "Kedah (Langkawi)", add: 3 },
+          "07": { name: "Kedah (Kulim / Sungai Petani)", add: 2 },
+          "08": { name: "Kedah (Sungai Petani)", add: 2 },
+          "09": { name: "Kedah (Kulim)", add: 2 },
+          "10": { name: "Penang (George Town)", add: 1 },
+          "11": { name: "Penang (Bayan Lepas / Air Itam)", add: 1 },
+          "12": { name: "Penang (Bayan Baru / Balik Pulau)", add: 1 },
+          "13": { name: "Penang (Butterworth / Kepala Batas)", add: 1 },
+          "14": { name: "Penang (Bukit Mertajam / Nibong Tebal)", add: 1 },
+          "15": { name: "Kelantan (Kota Bharu)", add: 2 },
+          "16": { name: "Kelantan (Kota Bharu / Kubang Kerian)", add: 2 },
+          "17": { name: "Kelantan (Pasir Mas / Tanah Merah)", add: 2 },
+          "18": { name: "Kelantan (Kuala Krai / Gua Musang)", add: 3 },
+          "20": { name: "Terengganu (Kuala Terengganu)", add: 2 },
+          "21": { name: "Terengganu (Kuala Terengganu)", add: 2 },
+          "22": { name: "Terengganu (Jerteh / Besut)", add: 2 },
+          "23": { name: "Terengganu (Dungun / Kemaman)", add: 2 },
+          "24": { name: "Terengganu (Kemaman / Chukai)", add: 2 },
+          "25": { name: "Pahang (Kuantan)", add: 1 },
+          "26": { name: "Pahang (Kuantan / Pekan)", add: 1 },
+          "27": { name: "Pahang (Kuala Lipis / Raub)", add: 2 },
+          "28": { name: "Pahang (Temerloh / Bentong)", add: 2 },
+          "30": { name: "Perak (Ipoh)", add: 1 },
+          "31": { name: "Perak (Ipoh / Chemor)", add: 1 },
+          "32": { name: "Perak (Sitiawan / Lumut)", add: 2 },
+          "33": { name: "Perak (Kuala Kangsar / Sungai Siput)", add: 2 },
+          "34": { name: "Perak (Taiping / Parit Buntar)", add: 2 },
+          "35": { name: "Perak (Tapah / Slim River)", add: 2 },
+          "36": { name: "Perak (Teluk Intan)", add: 2 },
+          "39": { name: "Pahang (Cameron Highlands)", add: 2 },
+          "40": { name: "Selangor (Shah Alam)", add: 0 },
+          "41": { name: "Selangor (Klang)", add: 0 },
+          "42": { name: "Selangor (Pelabuhan Klang / Banting)", add: 1 },
+          "43": { name: "Selangor (Kajang / Cheras / Puchong / Sepang)", add: 0 },
+          "44": { name: "Selangor (Kuala Kubu Bharu / Rawang)", add: 1 },
+          "45": { name: "Selangor (Tanjong Karang / Kuala Selangor)", add: 1 },
+          "46": { name: "Selangor (Petaling Jaya)", add: 0 },
+          "47": { name: "Selangor (Subang Jaya / Sungai Buloh)", add: 0 },
+          "48": { name: "Selangor (Rawang / Bukit Beruntung)", add: 1 },
+          "50": { name: "Kuala Lumpur (City Centre / Damansara)", add: 0 },
+          "51": { name: "Kuala Lumpur (Kepong / Jinjang)", add: 0 },
+          "52": { name: "Kuala Lumpur (Kepong / Sentul)", add: 0 },
+          "53": { name: "Kuala Lumpur (Setapak / Wangsa Maju)", add: 0 },
+          "54": { name: "Kuala Lumpur (Keramat / Ampang)", add: 0 },
+          "55": { name: "Kuala Lumpur (Pudu / Cheras)", add: 0 },
+          "56": { name: "Kuala Lumpur (Cheras / Taman Connaught)", add: 0 },
+          "57": { name: "Kuala Lumpur (Sungai Besi / Sri Petaling)", add: 0 },
+          "58": { name: "Kuala Lumpur (Old Klang Road / Kuchai)", add: 0 },
+          "59": { name: "Kuala Lumpur (Bangsar / Bukit Bandaraya)", add: 0 },
+          "60": { name: "Kuala Lumpur (TTDI)", add: 0 },
+          "62": { name: "Putrajaya", add: 0 },
+          "63": { name: "Selangor (Cyberjaya)", add: 0 },
+          "68": { name: "Selangor (Ampang / Batu Caves)", add: 0 },
+          "70": { name: "Negeri Sembilan (Seremban)", add: 1 },
+          "71": { name: "Negeri Sembilan (Port Dickson / Kuala Pilah)", add: 1 },
+          "72": { name: "Negeri Sembilan (Batu Kikir / Jempol)", add: 2 },
+          "73": { name: "Negeri Sembilan (Tampin / Gemas)", add: 2 },
+          "75": { name: "Melaka (Melaka City / Ayer Keroh)", add: 1 },
+          "76": { name: "Melaka (Alor Gajah / Masjid Tanah)", add: 1 },
+          "77": { name: "Melaka (Jasin)", add: 2 },
+          "78": { name: "Melaka (Masjid Tanah)", add: 1 },
+          "79": { name: "Johor (Iskandar Puteri / Gelang Patah)", add: 1 },
+          "80": { name: "Johor (Johor Bahru)", add: 1 },
+          "81": { name: "Johor (Johor Bahru / Skudai / Pasir Gudang)", add: 1 },
+          "82": { name: "Johor (Pontian)", add: 2 },
+          "83": { name: "Johor (Batu Pahat)", add: 2 },
+          "84": { name: "Johor (Muar / Tangkak)", add: 2 },
+          "85": { name: "Johor (Segamat)", add: 2 },
+          "86": { name: "Johor (Kluang)", add: 2 },
+          "87": { name: "Johor (Mersing)", add: 2 },
+          "88": { name: "Sabah (Kota Kinabalu / Penampang)", add: 6 },
+          "89": { name: "Sabah (Kota Kinabalu / Sandakan / Tawau)", add: 7 },
+          "90": { name: "Sabah (Sandakan)", add: 7 },
+          "91": { name: "Sabah (Lahad Datu / Tawau / Semporna)", add: 7 },
+          "93": { name: "Sarawak (Kuching)", add: 6 },
+          "94": { name: "Sarawak (Kota Samarahan)", add: 6 },
+          "95": { name: "Sarawak (Sri Aman)", add: 7 },
+          "96": { name: "Sarawak (Sibu / Sarikei / Mukah)", add: 7 },
+          "97": { name: "Sarawak (Bintulu / Limbang)", add: 7 },
+          "98": { name: "Sarawak (Miri)", add: 7 },
+          "870": { name: "WP Labuan", add: 6 }
+        };
+
+        if (digits.startsWith("870") && mapMY["870"]) {
+          stateCity = mapMY["870"].name;
+          surcharge = mapMY["870"].add;
+        } else if (p2 && mapMY[p2]) {
+          stateCity = mapMY[p2].name;
+          surcharge = mapMY[p2].add;
+        } else if (digits.length > 0) {
+          stateCity = `Malaysia Postcode ${digits}`;
+          surcharge = 2;
+        }
+
+        let shipUSD = sz.baseMY + surcharge;
+        if (modeKey === "set3") shipUSD = Math.round(shipUSD * 1.6);
+
+        return {
+          zoneLabel: `${stateCity}${cleaned ? ` (${cleaned})` : ""}`,
+          shortDest: cleaned ? `MY ${cleaned}` : "Malaysia",
+          shipUSD,
+          isFreePromo: false
+        };
+      }
+
+      // International Postal / ZIP Code Routing
+      let intlZone = "Worldwide Air Courier";
+      let intlAdd = 0;
+
+      if (!cleaned) {
+        intlZone = "International • Enter Postal / ZIP Code";
+        intlAdd = 0;
+      } else if (/^0[1-8]\d{4}$/.test(cleaned) || /^7\d{5}$/.test(cleaned)) {
+        intlZone = `Singapore / ASEAN Hub (ZIP ${cleaned})`;
+        intlAdd = -3;
+      } else if (/^(AE|DU|SH|AJ|UQ|RK|FU|\d{5,6})/i.test(cleaned) && /DUBAI|ABU|SHARJAH|UAE|00000|^\d{5}$/.test(cleaned)) {
+        intlZone = `GCC / UAE Express Hub (${cleaned})`;
+        intlAdd = 2;
+      } else if (/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(cleaned)) {
+        intlZone = `United Kingdom Air Zone (Postcode ${cleaned})`;
+        intlAdd = 5;
+      } else if (/^\d{5}(-\d{4})?$/.test(cleaned)) {
+        intlZone = `US / North America ZIP Zone (${cleaned})`;
+        intlAdd = 6;
+      } else if (/^[A-Z]\d[A-Z]\s*\d[A-Z]\d$/i.test(cleaned)) {
+        intlZone = `Canada Postal Zone (${cleaned})`;
+        intlAdd = 6;
+      } else if (/^\d{4}$/.test(cleaned)) {
+        intlZone = `Australia / NZ / EU Postal Zone (${cleaned})`;
+        intlAdd = 5;
+      } else {
+        intlZone = `International Air Zone (${cleaned})`;
+        intlAdd = 4;
+      }
+
+      let shipUSD = Math.max(10, sz.baseIntl + intlAdd);
+      if (modeKey === "set3") shipUSD = Math.round(shipUSD * 1.6);
+
+      return {
+        zoneLabel: intlZone,
+        shortDest: cleaned ? `Intl ${cleaned}` : "International",
+        shipUSD,
+        isFreePromo: false
+      };
     }
 
     function recordOrder(source, summary, totalUSD) {
@@ -1765,10 +2022,10 @@
     }
 
     function getFrameBorderStyle() {
-      if (mockColor === "black") return { color: "#222222", name: "Black" };
+      if (mockColor === "black") return { color: "#1E293B", name: "Black" };
       if (mockColor === "white") return { color: "#F4F2EE", name: "White" };
       if (mockColor === "wood") return { color: "#C59B6D", name: "Natural Wood" };
-      const hex = document.getElementById("customHexInput").value || "#6E90B5";
+      const hex = document.getElementById("customHexInput").value || "#7B9EC4";
       const note = document.getElementById("customColorNote").value.trim();
       return { color: hex, name: note ? `Custom (${note})` : `Custom (${hex.toUpperCase()})` };
     }
@@ -1801,14 +2058,12 @@
     function updateMockup() {
       const sz = mockupSizes[mockSize];
       const frame = getFrameBorderStyle();
-      const dest = document.getElementById("shippingDest").value;
+      const region = document.getElementById("shippingRegion").value;
+      const postal = document.getElementById("postalCodeInput").value;
+      const shipInfo = evaluateShippingByPostal(region, postal, mockSize, mockMode);
+
       const count = mockMode === "set3" ? 3 : 1;
       const framePriceUSD = mockMode === "set3" ? sz.set3USD : sz.singleUSD;
-
-      let shipUSD = dest === "malaysia" ? sz.shipMY : sz.shipIntl;
-      if (mockMode === "set3" && shipUSD > 0) {
-        shipUSD = Math.round(shipUSD * 1.6);
-      }
 
       const scale = mockMode === "set3" ? 0.72 : 1;
       const boxW = Math.round(sz.w * scale);
@@ -1831,28 +2086,28 @@
       document.getElementById("mockupSummaryText").textContent =
         `${modeLabel} • ${sz.label} (${sz.dims}${count === 3 ? " × 3" : ""}) • ${frame.name}`;
 
+      document.getElementById("postalZoneBadge").textContent = `Zone: ${shipInfo.zoneLabel}`;
       document.getElementById("mockFramePrice").textContent = fmt(framePriceUSD);
-      document.getElementById("mockDestLabel").textContent = dest === "malaysia" ? "Malaysia" : "International";
-      document.getElementById("mockShipPrice").textContent = shipUSD === 0 ? "FREE ✨" : fmt(shipUSD);
-      document.getElementById("mockTotalPrice").textContent = fmt(framePriceUSD + shipUSD);
+      document.getElementById("mockDestLabel").textContent = shipInfo.shortDest;
+      document.getElementById("mockShipPrice").textContent = shipInfo.shipUSD === 0 ? "FREE ✨" : fmt(shipInfo.shipUSD);
+      document.getElementById("mockTotalPrice").textContent = fmt(framePriceUSD + shipInfo.shipUSD);
 
-      document.getElementById("shippingNote").textContent = shipUSD === 0
+      document.getElementById("shippingNote").textContent = shipInfo.isFreePromo
         ? "Estimated from Jakarta, Indonesia — qualifies for Free Shipping on Medium & Large sizes!"
-        : "Estimated air shipping from Jakarta, Indonesia (customs/duties by destination may apply).";
+        : `Estimated air shipping from Jakarta, Indonesia (${shipInfo.zoneLabel}). Final tracking & customs details confirmed upon order.`;
     }
 
     function orderMockupWA() {
       const sz = mockupSizes[mockSize];
       const frame = getFrameBorderStyle();
-      const dest = document.getElementById("shippingDest").value;
-      const destText = dest === "malaysia" ? "Malaysia" : "International";
+      const region = document.getElementById("shippingRegion").value;
+      const postal = document.getElementById("postalCodeInput").value.trim();
+      const shipInfo = evaluateShippingByPostal(region, postal, mockSize, mockMode);
       const modeText = mockMode === "set3" ? "Set of 3pcs" : "Single Frame";
       const framePriceUSD = mockMode === "set3" ? sz.set3USD : sz.singleUSD;
-      let shipUSD = dest === "malaysia" ? sz.shipMY : sz.shipIntl;
-      if (mockMode === "set3" && shipUSD > 0) shipUSD = Math.round(shipUSD * 1.6);
 
-      const summary = `${modeText} • ${sz.label} (${sz.dims}) • ${frame.name} • JKT→${destText}`;
-      recordOrder("Mockup Page", summary, framePriceUSD + shipUSD);
+      const summary = `${modeText} • ${sz.label} (${sz.dims}) • ${frame.name} • JKT→${shipInfo.zoneLabel}`;
+      recordOrder("Mockup Page", summary, framePriceUSD + shipInfo.shipUSD);
 
       const custName = (document.getElementById("mockupCustomerName").value || "").trim();
       const msg = [
@@ -1861,8 +2116,9 @@
         `• Package: ${modeText}`,
         `• Size: ${sz.label} (${sz.dims})`,
         `• Frame Color: ${frame.name}`,
-        `• Est. Shipping (from Jakarta): ${destText} (${shipUSD === 0 ? "FREE" : fmt(shipUSD)})`,
-        `• Est. Total: ${fmt(framePriceUSD + shipUSD)}`
+        `• Destination / Postcode: ${shipInfo.zoneLabel}`,
+        `• Est. Shipping (from Jakarta): ${shipInfo.shipUSD === 0 ? "FREE" : fmt(shipInfo.shipUSD)}`,
+        `• Est. Total: ${fmt(framePriceUSD + shipInfo.shipUSD)}`
       ].filter(Boolean).join("\n");
 
       window.open(`https://wa.me/${data.wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
@@ -1890,7 +2146,7 @@
       const txt = textEl.value.trim() || "Cantik banget!";
 
       const d = document.createElement("div");
-      d.className = "testi-card";
+      d.className = "testi-card scallop-stitch-frame";
 
       const photo = document.createElement("img");
       photo.src = img;
