@@ -6,12 +6,15 @@
   <title>Millie &amp; Co. — Felt Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link id="dynamicGoogleFonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link id="dynamicGoogleFonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@600;700&family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FFF9EE;
       --bg-image: none;
       --surface: #FFFFFF;
+      --ivory: #FFFEF9;
+      --gold: #D9B98A;
+      --champagne: #F5EAD8;
       --cream: #F5EAD8;
       --cream-soft: #FFFEF9;
       --ink: #7A5C3D;
@@ -59,7 +62,7 @@
       max-width: 100%;
     }
 
-    /* Scallop & Stitches Frame */
+    /* Scallop & Stitches Frame (Pricelist Cards) */
     .scallop-stitch-frame {
       position: relative;
       background: var(--surface);
@@ -97,9 +100,86 @@
       z-index: 3;
     }
 
-    /* Sembunyikan scallop di card yang sudah punya .best-tag agar tidak bertabrakan */
     .card.best.scallop-stitch-frame::after {
       display: none;
+    }
+
+    /* Decorative Gold & Navy Diamond Frame (Samples, Mockup & Testimonials) */
+    .photo-frame {
+      position: relative;
+      padding: 10px;
+      border: 1.5px solid var(--navy);
+      background-color: var(--ivory);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+    }
+
+    .diamond {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background-color: var(--gold);
+      border: 1.5px solid var(--ivory);
+      transform: translate(-50%, -50%) rotate(45deg);
+      z-index: 2;
+    }
+
+    .diamond.top { top: -6px; left: 50%; }
+    .diamond.bottom { bottom: -15px; left: 50%; }
+    .diamond.left { top: 50%; left: -6px; }
+    .diamond.right { top: 50%; right: -15px; }
+
+    /* Inner Photo Container */
+    .photo-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: var(--champagne);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-frame:hover .photo-box img {
+      transform: scale(1.04);
+    }
+
+    /* Caption Overlay/Box below photo */
+    .caption-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, rgba(229, 213, 188, 0.45), rgba(229, 213, 188, 0.25));
+      border-top: 1px solid var(--gold);
+      text-align: center;
+    }
+
+    .caption-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .caption-desc {
+      font-size: 0.78rem;
+      color: #3a4a66;
+      line-height: 1.4;
     }
 
     /* Top Decorative Bars */
@@ -186,37 +266,37 @@
       max-width: 720px;
     }
 
-.banner-text h2,
-#bannerTitle {
-  font-family: 'Quicksand', sans-serif;
-  font-style: normal;
-  font-weight: 800;
-  font-size: clamp(1rem, 2.6vw, 1.5rem);
-  line-height: 1.6;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-align: center;
-  text-wrap: balance;
-  color: #f1e3d1;
-  max-width: 800px;
-  margin: 0 auto;
-}
+    .banner-text h2,
+    #bannerTitle {
+      font-family: 'Quicksand', sans-serif;
+      font-style: normal;
+      font-weight: 800;
+      font-size: clamp(1rem, 2.6vw, 1.5rem);
+      line-height: 1.6;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+      text-wrap: balance;
+      color: #f1e3d1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
 
-.banner-text p,
-#bannerSub {
-  font-family: 'Quicksand', sans-serif;
-  font-style: normal;
-  font-weight: 700;
-  font-size: clamp(0.75rem, 1.8vw, 0.9rem);
-  line-height: 1.7;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-align: center;
-  text-wrap: balance;
-  color: #c9d3dd;
-  max-width: 560px;
-  margin: 10px auto 0;
-}
+    .banner-text p,
+    #bannerSub {
+      font-family: 'Quicksand', sans-serif;
+      font-style: normal;
+      font-weight: 700;
+      font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+      line-height: 1.7;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      text-wrap: balance;
+      color: #c9d3dd;
+      max-width: 560px;
+      margin: 10px auto 0;
+    }
 
     /* Hero Header + Animated Mini Sparkles */
     .hero {
@@ -402,7 +482,7 @@
       transform: rotate(180deg);
     }
 
-    /* Pages & Container: hanya halaman aktif yang tampil */
+    /* Pages & Container */
     .page {
       display: none;
     }
@@ -440,33 +520,8 @@
     .gallery {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
-      margin: 14px 0 6px;
-    }
-
-    .gallery-item {
-      padding: 14px 12px 12px;
-      transition: transform 0.2s ease;
-    }
-
-    .gallery-item:hover {
-      transform: translateY(-2px);
-    }
-
-    .gallery img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px dashed rgba(30, 53, 87, 0.35);
-    }
-
-    .gallery p {
-      text-align: center;
-      font-size: 13px;
-      padding: 9px 4px 2px;
-      font-weight: 700;
-      color: var(--navy);
+      gap: 32px;
+      margin: 18px 8px 12px;
     }
 
     /* Pricelist Cards */
@@ -559,18 +614,22 @@
     .mockup-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 22px;
+      gap: 32px;
+      margin: 18px 8px 12px;
     }
 
     .mockup-preview-card {
-      padding: 20px 16px 16px;
+      padding: 14px;
       text-align: center;
+    }
+
+    .mockup-controls-card {
+      padding: 18px;
     }
 
     .mockup-stage {
       background: radial-gradient(circle at top, #FFFDF9 0%, var(--french-blue) 125%);
-      border: 1.5px dashed rgba(30, 53, 87, 0.35);
-      border-radius: 14px;
+      border: 1px solid var(--gold);
       padding: 22px 12px;
       min-height: 240px;
       display: flex;
@@ -639,21 +698,6 @@
       font-size: 9px;
       font-weight: 700;
       color: var(--ink-warm);
-      margin-top: 2px;
-    }
-
-    .mockup-caption-bar {
-      margin-top: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .mockup-caption-bar small {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
       margin-top: 2px;
     }
 
@@ -789,40 +833,19 @@
     .testi-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
-      margin-top: 14px;
+      gap: 32px;
+      margin: 18px 8px 12px;
     }
 
     .testi-card {
-      padding: 18px 16px 16px;
-      text-align: left;
-    }
-
-    .testi-card img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px dashed rgba(30, 53, 87, 0.35);
+      text-align: center;
     }
 
     .testi-card .stars {
       color: var(--star);
-      font-size: 16px;
-      letter-spacing: 1px;
-      margin: 10px 0 4px;
-    }
-
-    .testi-card b {
-      display: block;
-      font-size: 14px;
-      color: var(--navy);
+      font-size: 15px;
+      letter-spacing: 2px;
       margin-bottom: 4px;
-    }
-
-    .testi-card p {
-      font-size: 13px;
-      color: var(--ink-warm);
     }
 
     .testi-form {
@@ -830,7 +853,7 @@
       border: 1.5px dashed var(--french-blue-deep);
       border-radius: var(--radius-card);
       padding: 18px;
-      margin-top: 22px;
+      margin-top: 28px;
       text-align: left;
       box-shadow: var(--shadow);
     }
@@ -1189,11 +1212,7 @@
 
       .gallery {
         grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-      }
-
-      .gallery img {
-        height: 240px;
+        gap: 28px;
       }
 
       .postal-grid {
@@ -1204,13 +1223,13 @@
       .mockup-layout {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 24px;
+        gap: 28px;
         align-items: start;
       }
 
       .testi-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+        gap: 28px;
       }
     }
   </style>
@@ -1269,17 +1288,46 @@
       <div class="section-title" id="galleryTitle">Our Samples</div>
       <p class="subtitle" id="gallerySub">🌼 THE SKY SINGING FOR HER BEAUTY 🌼</p>
       <div class="gallery">
-        <div class="gallery-item scallop-stitch-frame">
-          <img id="img1" src="https://i.ibb.co.com/SwsC2hwT/1798216681986.jpg" alt="Sample 1" />
-          <p id="lbl1">Mini Kaaba</p>
+        <div class="photo-frame">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="img1" src="https://i.ibb.co.com/SwsC2hwT/1798216681986.jpg" alt="Sample 1" />
+          </div>
+          <div class="caption-box">
+            <div class="caption-title" id="lbl1">Mini Kaaba</div>
+            <div class="caption-desc">Handmade felt shadowbox diorama</div>
+          </div>
         </div>
-        <div class="gallery-item scallop-stitch-frame">
-          <img id="img2" src="https://i.ibb.co.com/0yN2FYML/1798216681957.jpg" alt="Sample 2" />
-          <p id="lbl2">Mini Triptych</p>
+
+        <div class="photo-frame">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="img2" src="https://i.ibb.co.com/0yN2FYML/1798216681957.jpg" alt="Sample 2" />
+          </div>
+          <div class="caption-box">
+            <div class="caption-title" id="lbl2">Mini Triptych</div>
+            <div class="caption-desc">Coordinated 3-piece wooden frame set</div>
+          </div>
         </div>
-        <div class="gallery-item scallop-stitch-frame">
-          <img id="img3" src="https://i.ibb.co.com/VYxzfKxD/1798217084782.jpg" alt="Sample 3" />
-          <p id="lbl3">Mini Allah</p>
+
+        <div class="photo-frame">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="img3" src="https://i.ibb.co.com/VYxzfKxD/1798217084782.jpg" alt="Sample 3" />
+          </div>
+          <div class="caption-box">
+            <div class="caption-title" id="lbl3">Mini Allah</div>
+            <div class="caption-desc">Custom calligraphy &amp; delicate felt details</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1354,17 +1402,25 @@
       <p class="subtitle" id="mockupSub">— PREVIEW FRAME SIZE, COLOR &amp; POSTAL SHIPPING FROM JAKARTA —</p>
 
       <div class="mockup-layout">
-        <div class="mockup-preview-card scallop-stitch-frame">
+        <div class="photo-frame mockup-preview-card">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
           <div class="mockup-stage">
             <div class="mockup-frames-row" id="mockupFramesRow"></div>
           </div>
-          <div class="mockup-caption-bar">
-            <span id="mockupSummaryText">Single Frame • Small (20 x 20 cm) • Natural Wood</span>
-            <small id="mockupDetailText">Handmade felt doll, lace &amp; ribbon preview • Ships from Jakarta, Indonesia</small>
+          <div class="caption-box">
+            <div class="caption-title" id="mockupSummaryText">Single Frame • Small (20 x 20 cm) • Natural Wood</div>
+            <div class="caption-desc" id="mockupDetailText">Handmade felt doll, lace &amp; ribbon preview • Ships from Jakarta, Indonesia</div>
           </div>
         </div>
 
-        <div class="card scallop-stitch-frame">
+        <div class="photo-frame mockup-controls-card">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
           <div class="control-group">
             <span class="control-label">1. Package Mode</span>
             <div class="pill-options" id="modeOptions">
@@ -1454,23 +1510,49 @@
       <p class="subtitle" id="testiSub">— WHAT THEY SAY ABOUT MILLIE &amp; CO. —</p>
 
       <div class="testi-grid" id="testiGrid">
-        <div class="testi-card scallop-stitch-frame">
-          <img id="tImg1" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Aisyah review photo" />
-          <div class="stars">★★★★★</div>
-          <b>Aisyah • Malaysia 🇲🇾</b>
-          <p>MasyaAllah cantik banget! Kotaknya mewah, feltnya rapi! Buat hadiah Eid ke mama, mama nangis! 🥹💙</p>
+        <div class="photo-frame testi-card">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="tImg1" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Aisyah review photo" />
+          </div>
+          <div class="caption-box">
+            <div class="stars">★★★★★</div>
+            <div class="caption-title">Aisyah • Malaysia 🇲🇾</div>
+            <div class="caption-desc">MasyaAllah cantik banget! Kotaknya mewah, feltnya rapi! Buat hadiah Eid ke mama, mama nangis! 🥹💙</div>
+          </div>
         </div>
-        <div class="testi-card scallop-stitch-frame">
-          <img id="tImg2" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Fatima review photo" />
-          <div class="stars">★★★★★</div>
-          <b>Fatima • UAE 🇦🇪</b>
-          <p>Quality is amazing! The Ka'bah detail is so tiny &amp; perfect. Shipping fast to Dubai!</p>
+
+        <div class="photo-frame testi-card">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="tImg2" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Fatima review photo" />
+          </div>
+          <div class="caption-box">
+            <div class="stars">★★★★★</div>
+            <div class="caption-title">Fatima • UAE 🇦🇪</div>
+            <div class="caption-desc">Quality is amazing! The Ka'bah detail is so tiny &amp; perfect. Shipping fast to Dubai!</div>
+          </div>
         </div>
-        <div class="testi-card scallop-stitch-frame">
-          <img id="tImg3" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Sarah review photo" />
-          <div class="stars">★★★★★</div>
-          <b>Sarah • Indonesia 🇮🇩</b>
-          <p>Udah order 2x! Selalu puas! Adminnya ramah banget, custom nama bisa!</p>
+
+        <div class="photo-frame testi-card">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="tImg3" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Sarah review photo" />
+          </div>
+          <div class="caption-box">
+            <div class="stars">★★★★★</div>
+            <div class="caption-title">Sarah • Indonesia 🇮🇩</div>
+            <div class="caption-desc">Udah order 2x! Selalu puas! Adminnya ramah banget, custom nama bisa!</div>
+          </div>
         </div>
       </div>
 
@@ -2140,23 +2222,38 @@
       const txt = textEl.value.trim() || "Cantik banget!";
 
       const d = document.createElement("div");
-      d.className = "testi-card scallop-stitch-frame";
+      d.className = "photo-frame testi-card";
 
+      ["top", "bottom", "left", "right"].forEach((pos) => {
+        const sp = document.createElement("span");
+        sp.className = `diamond ${pos}`;
+        d.appendChild(sp);
+      });
+
+      const photoBox = document.createElement("div");
+      photoBox.className = "photo-box";
       const photo = document.createElement("img");
       photo.src = img;
       photo.alt = `${n} review photo`;
+      photoBox.appendChild(photo);
+
+      const captionBox = document.createElement("div");
+      captionBox.className = "caption-box";
 
       const starsDiv = document.createElement("div");
       starsDiv.className = "stars";
       starsDiv.textContent = star;
 
-      const authorB = document.createElement("b");
-      authorB.textContent = n;
+      const authorDiv = document.createElement("div");
+      authorDiv.className = "caption-title";
+      authorDiv.textContent = n;
 
-      const bodyP = document.createElement("p");
-      bodyP.textContent = txt;
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "caption-desc";
+      bodyDiv.textContent = txt;
 
-      d.append(photo, starsDiv, authorB, bodyP);
+      captionBox.append(starsDiv, authorDiv, bodyDiv);
+      d.append(photoBox, captionBox);
       document.getElementById("testiGrid").prepend(d);
 
       nameEl.value = "";
